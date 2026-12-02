@@ -189,8 +189,7 @@ main {
   gap: 2rem;
   align-items: center;
   background:
-    linear-gradient(135deg, rgba(18, 12, 10, 0.72), rgba(11, 10, 12, 0.72) 56%, rgba(34, 19, 14, 0.78) 140%),
-    url("images/template-bg.jpg") center / cover no-repeat;
+    linear-gradient(135deg, rgba(18, 12, 10, 0.72), rgba(11, 10, 12, 0.72) 56%, rgba(34, 19, 14, 0.78) 140%);
   color: #fff;
   box-shadow: 0 24px 46px rgba(14, 20, 30, 0.32);
 }
@@ -347,8 +346,7 @@ body.model-2 .topbar {
 
 body.model-2 .hero {
   background:
-    linear-gradient(138deg, rgba(4, 54, 63, 0.82), rgba(6, 48, 69, 0.8) 56%, rgba(3, 90, 104, 0.82) 140%),
-    url("images/template-bg.jpg") center / cover no-repeat;
+    linear-gradient(138deg, rgba(4, 54, 63, 0.82), rgba(6, 48, 69, 0.8) 56%, rgba(3, 90, 104, 0.82) 140%);
 }
 
 body.model-2 .hero-content {
@@ -1048,3 +1046,73 @@ body.model-2 .faq-item {
   object-fit: contain;
   background: #000;
 }
+
+.videos-portao {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 1rem;
+}
+
+.videos-portao figure {
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.videos-portao video {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  margin: 0 auto 0.4rem;
+  border-radius: 10px;
+  background: #000;
+}
+
+.produto-destaque .porta-pronta {
+  max-width: 34rem;
+  margin-block: 1rem;
+}
+
+.produto-destaque .porta-pronta img {
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+#projetos-realizados h3 { margin-top: 1.6rem; }
+#projetos-realizados .service-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 18rem;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 0.8rem;
+}
+
+#projetos-realizados .projetos-galeria > .service-grid { margin-top: 1rem; }
+#projetos-realizados .projetos-galeria video {
+  display: block;
+  width: min(100%, 36rem);
+  height: auto;
+  border-radius: 10px;
+  background: #000;
+}
+
+.acervo-lista { margin-block: 1.5rem; }
+.acervo-item { max-width: 66rem; margin: 1.2rem auto 2rem; }
+.acervo-item a { display: block; }
+.acervo-item img, .acervo-item video,
+.produto-destaque .acervo-item img, .produto-destaque .acervo-item video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(72vh, 52rem);
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  margin-inline: auto;
+  border-radius: 10px;
+}
+.acervo-item figcaption { max-width: 60rem; margin: .65rem auto 0; }
+.acervo-item figcaption p { margin-block: .25rem 0; }
+.produto-destaque img { object-fit: contain; height: auto; aspect-ratio: auto; }
