@@ -1116,3 +1116,34 @@ body.model-2 .faq-item {
 .acervo-item figcaption { max-width: 60rem; margin: .65rem auto 0; }
 .acervo-item figcaption p { margin-block: .25rem 0; }
 .produto-destaque img { object-fit: contain; height: auto; aspect-ratio: auto; }
+
+.topbar:has(.slogan-oficial) {
+  flex-wrap: wrap;
+  row-gap: .55rem;
+}
+
+.slogan-oficial {
+  order: 6;
+  flex: 0 0 100%;
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, .18);
+  padding: .5rem 0 .15rem;
+  color: #fff;
+  font: 700 clamp(1rem, 2.5vw, 1.6rem)/1.25 "Sora", sans-serif;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.grade-categoria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  margin-block: 1.25rem;
+}
+
+@media (max-width: 720px) {
+  .topbar:has(.slogan-oficial) .nav.open {
+    max-height: 55dvh;
+    overflow-y: auto;
+  }
+}
