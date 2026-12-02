@@ -1016,3 +1016,35 @@ body.model-2 .faq-item {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.produto-destaque {
+  margin-block: 1.5rem;
+}
+
+.produto-destaque img,
+.produto-destaque video {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.produto-destaque img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.produto-destaque h4 {
+  margin-bottom: 0.35rem;
+}
+
+.produto-destaque video {
+  max-width: 36rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.produto-destaque video {
+  height: auto;
+  aspect-ratio: 576 / 230;
+  object-fit: contain;
+  background: #000;
+}
