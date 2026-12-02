@@ -212,21 +212,13 @@
 
     <script src="script.js" defer></script>
 
-    <!-- ── Botão flutuante Evelyn (Telegram) ─────────────────────────────── -->
-    <a id="evelyn-btn" href="https://t.me/aria29_bot" target="_blank" rel="noopener"
-       aria-label="Fale com a Evelyn no Telegram" title="Fale Conosco — Telegram">
-      <!-- ícone Telegram SVG inline (sem dependência externa) -->
+    <!-- ── Botão flutuante Evelyn (WhatsApp) ─────────────────────────────── -->
+    <a id="evelyn-btn" href="https://wa.me/5545999927688" target="_blank" rel="noopener"
+       aria-label="Fale com a Tolepar pelo WhatsApp" title="Fale Conosco — WhatsApp">
+      <!-- Ícone de atendimento -->
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="12" cy="12" r="12" fill="#229ED9"/>
-        <path d="M5.2 11.6c3.8-1.65 6.34-2.74 7.6-3.27 3.62-1.5 4.37-1.76 4.86-1.77
-                 .11 0 .35.03.5.14.13.1.17.23.19.33.01.08.03.27.01.41
-                 -.18 1.88-.97 6.44-1.37 8.54-.17.89-.5 1.19-.82 1.22
-                 -.7.06-1.23-.46-1.9-.9-1.06-.69-1.66-1.12-2.69-1.79
-                 -1.19-.78-.42-1.21.26-1.91.18-.18 3.24-2.97 3.3-3.22
-                 .01-.03.01-.14-.05-.2s-.16-.04-.23-.02c-.1.02-1.63 1.04-4.6 3.05
-                 -.44.3-.83.44-1.19.43-.39-.01-1.14-.22-1.7-.4
-                 -.68-.22-1.22-.34-1.17-.71.02-.2.3-.4.82-.6z"
-              fill="#fff"/>
+        <path d="M5 5h14v11H9l-4 3V5Zm3 4h8m-8 3h6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <span class="evelyn-label">Fale Conosco</span>
     </a>
@@ -234,7 +226,7 @@
     <!-- ── Tooltip/balão de chamada ──────────────────────────────────────── -->
     <div id="evelyn-bubble" role="status" aria-live="polite">
       Olá! Sou a <strong>Evelyn</strong>, assistente da Tolepar.<br>
-      Posso te ajudar com orçamentos e pedidos! 💬
+      Nossa equipe atende pelo WhatsApp para orçamentos e pedidos. 💬
       <button id="evelyn-close" aria-label="Fechar">✕</button>
     </div>
 
@@ -312,7 +304,7 @@
         if (sessionStorage.getItem('evelyn_closed')) {
           bubble.classList.add('hidden');
         }
-        // Fecha balão ao abrir o Telegram
+        // Fecha balão ao abrir o WhatsApp
         btn.addEventListener('click', function () {
           bubble.classList.add('hidden');
         });
