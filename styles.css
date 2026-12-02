@@ -86,33 +86,31 @@ a {
   z-index: 50;
   width: min(1200px, 94vw);
   margin: 0.7rem auto 0;
-  background: rgba(0, 0, 0, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: var(--shadow);
+  background: transparent;
+  border: 1px solid transparent;
   border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.72rem 1rem;
-  backdrop-filter: blur(10px);
 }
 
 .model-switch {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: #fff;
+  color: var(--ink);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
 .model-switch select {
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--line);
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
   font-size: 0.8rem;
   font-weight: 700;
@@ -132,7 +130,7 @@ a {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-size: 0.88rem;
-  color: #fff;
+  color: var(--ink);
 }
 
 .brand-logo {
@@ -150,7 +148,7 @@ a {
 
 .nav a {
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.95);
+  color: var(--ink);
   font-weight: 800;
   font-size: 0.9rem;
   padding: 0.45rem 0.72rem;
@@ -159,8 +157,8 @@ a {
 }
 
 .nav a:hover {
-  color: #fff;
-  background: rgba(199, 80, 43, 0.24);
+  color: var(--ink);
+  background: var(--bg-alt);
 }
 
 .menu-btn {
@@ -336,11 +334,6 @@ body.model-2 {
   --brand: #0e7583;
   --brand-dark: #095866;
   --line: #b6d2d9;
-}
-
-body.model-2 .topbar {
-  background: rgba(6, 44, 51, 0.9);
-  border-color: rgba(194, 232, 239, 0.18);
 }
 
 body.model-2 .hero {
@@ -960,8 +953,13 @@ body.model-2 .faq-item {
     display: flex;
   }
 
-  .nav a {
-    color: rgba(255, 255, 255, 0.9);
+  .nav a,
+  .nav a:hover {
+    color: #fff;
+  }
+
+  .nav a:hover {
+    background: rgba(255, 255, 255, .16);
   }
 
   .hero {
@@ -1124,9 +1122,9 @@ body.model-2 .faq-item {
   order: 6;
   flex: 0 0 100%;
   margin: 0;
-  border-top: 1px solid rgba(255, 255, 255, .18);
+  border-top: 1px solid var(--line);
   padding: .5rem 0 .15rem;
-  color: #fff;
+  color: var(--ink);
   font: 700 clamp(1rem, 2.5vw, 1.6rem)/1.25 "Sora", sans-serif;
   text-align: center;
   text-wrap: balance;
