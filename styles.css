@@ -82,8 +82,7 @@ a {
 }
 
 .topbar {
-  position: sticky;
-  top: 0.7rem;
+  position: relative;
   z-index: 50;
   width: min(1200px, 94vw);
   margin: 0.7rem auto 0;
@@ -921,7 +920,6 @@ body.model-2 .faq-item {
 
 @media (max-width: 720px) {
   .topbar {
-    top: 0.35rem;
     border-radius: 12px;
   }
 
