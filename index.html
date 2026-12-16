@@ -50,7 +50,7 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=cabecalho-rolagem" />
+    
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -107,106 +107,368 @@
 }
     </script>
   <style>
-body.model-1,body.model-2{background:#f3f4f4!important}
-body #topbar{background:#343638!important;border-bottom:3px solid #ffd126!important;display:flex!important;flex-wrap:wrap!important;gap:10px 20px!important;justify-content:space-between!important;align-items:center!important;position:relative!important;top:auto!important;transform:none!important;max-height:none!important;opacity:1!important;visibility:visible!important}
-#topbar .brand{display:flex!important;align-items:center;min-width:0;gap:12px;font-weight:bold}
-#topbar .brand-logo{width:72px!important;height:72px!important;object-fit:contain}
-#topbar #mainNav{width:auto!important;max-width:100%!important;position:static!important;flex:1 1 610px!important;flex-wrap:wrap!important;gap:4px 16px!important;background:#343638!important;justify-content:flex-start!important}
-#topbar #mainNav a{color:#fff!important;padding:6px 0!important;background:transparent!important;white-space:normal!important;line-height:1.35}
-#topbar #mainNav a:hover,#topbar #mainNav a:focus{color:#ffd126!important}
-#topbar #menuBtn{color:#ffd126!important;background:#343638!important;border:1px solid #ffd126!important;padding:9px!important}
-.tp:not(.light){background:linear-gradient(117deg,#454849,#282a2c)!important}
-.tp a:not(.ghost),.tp button:not(.ghost),body .btn-primary,body .btn-whats{background:#ffd126!important;color:#18191a!important;border-color:#ffd126!important}
-body .section .kicker{color:#525558!important}
-.tp .wrap>*{min-width:0}
-.tp .stage button{min-width:44px}
-@media(min-width:901px){#topbar #mainNav{display:flex!important}#topbar #menuBtn{display:none!important}}
-@media(max-width:900px){#topbar .brand-logo{width:48px!important;height:48px!important}#topbar .brand{max-width:73%;font-size:13px!important}#topbar #menuBtn{display:block!important}#topbar #mainNav{display:none!important}#topbar #mainNav.tp-visible{display:grid!important;grid-template-columns:1fr 1fr!important;max-height:none!important;opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}#topbar #mainNav a{font-size:14px!important}}
-</style><style>#simulador [hidden]{display:none!important}#simulador textarea{display:block;background:white;color:#202327;border:1px solid #94a1a8;padding:12px;border-radius:6px;resize:vertical;width:100%;font:16px system-ui;margin:6px 0 16px}#tpProduct{font-weight:600;border:2px solid #797c7f}#simulador figure img{max-height:440px}#simulador .stage:before{content:"Simulador 360°";font-weight:bold}@media(max-width:900px){#simulador .tpForm{grid-row:1}#simulador .stage{grid-row:2}#simulador figure{grid-row:2}}</style></head>
-  <body class="logo-soft model-1">
-    <div class="brand-bg" aria-hidden="true">
-      <img src="images/logo.png" alt="" width="56" height="56" decoding="async" fetchpriority="low" />
-    </div>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;color:#202223;background:#fafaf8;font:15px/1.55 Manrope,Arial,sans-serif;--line:1px solid #d8d9d6;--yellow:#ffd233;--ink:#202223;--pad:clamp(18px,4vw,76px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a{cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{opacity:.76}
+a:focus-visible,button:focus-visible{outline:3px solid #ae7900;outline-offset:3px}
+img,video{display:block;width:100%;object-fit:cover}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.05em;font-weight:600}
+h1,h2{font-size:clamp(33px,4vw,70px)}
+h3{font-size:clamp(22px,2vw,36px)}
+.row,header,nav,.logo,.controls,.actions,.top{display:flex;align-items:center;gap:18px}
+header,.row,.controls,.top{justify-content:space-between}
+header{padding:16px var(--pad);border-bottom:var(--line);background:white}
+nav{gap:clamp(16px,2.4vw,46px);font-size:14px;font-weight:700}
+.logo{gap:12px;font:bold 18px/1 Sora,Arial;letter-spacing:-.6px}
+.logo img{width:50px;height:50px;border-radius:5px}
+.logo em{display:block;font:700 9px Manrope;letter-spacing:2px;margin-top:3px}
+.tag,.index,small{font:700 11px/1.4 Manrope,Arial;letter-spacing:1.65px;text-transform:uppercase}
+.tag{display:flex;align-items:center;gap:10px}
+.tag:before{content:"";display:inline-block;width:22px;height:5px;background:var(--yellow)}
+.primary,.dark,button[type=submit],#tpOpen{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 21px;background:var(--yellow);color:var(--ink);font-weight:800;line-height:1.25}
+.dark{background:var(--ink);color:white}
+.circle,.ghost{border:var(--line);min-width:44px;min-height:44px;display:inline-grid;place-items:center;padding:8px 12px}
+.circle{border-radius:50%;font-size:21px}
+.circle:hover{background:var(--yellow);opacity:1}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(322px,31vw,510px);border-bottom:var(--line);background:white;min-height:min(750px,calc(100svh - 83px))}
+.studio{display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:radial-gradient(ellipse at center,#fff 22%,#f1f2ef 100%);padding:clamp(28px,3vw,58px) 0 22px}
+.intro,.controls{padding:0 var(--pad)}
+.intro h1{margin-top:12px;font-size:clamp(35px,3.5vw,67px)}
+.intro p{margin-top:9px;color:#585b5a}
+.track{position:relative;height:clamp(300px,30vw,510px);isolation:isolate;touch-action:pan-y}
+.slide{position:absolute;inset:0;display:grid;place-items:center;transition:transform .65s cubic-bezier(.22,.75,.21,1),filter .6s,opacity .5s;transform:translateX(calc(var(--pos)*54%)) scale(.65);filter:blur(2.5px);opacity:.36;pointer-events:none}
+.slide svg{width:75%;height:100%;position:absolute;overflow:visible}
+.slide.current{transform:none;opacity:1;filter:none;z-index:2}
+.slide.far{opacity:0}
+.slide g[data-piece]{transition:transform .65s,opacity .5s;transform-box:fill-box;transform-origin:center}
+.explode g[data-piece="0"]{transform:translateY(-39px)}
+.explode g[data-piece="1"]{transform:translateX(-44px)}
+.explode g[data-piece="2"]{transform:translateX(45px)}
+.explode svg{transform:scale(.88)}
+.controls{gap:13px}
+.dots{display:flex;flex:1;max-width:240px;gap:5px}
+.dots button{height:44px;flex:1}
+.dots button:after{display:block;content:"";height:3px;background:#d1d3d0}
+.dots button[aria-current=true]:after{background:var(--ink)}
+.index{white-space:nowrap}
+.hint{font-size:11px;letter-spacing:.3px;color:#6c716f;text-align:center}
+.spec{border-left:var(--line);padding:clamp(22px,2.8vw,54px);display:flex;flex-direction:column;justify-content:center;gap:19px}
+.spec h2{font-size:clamp(27px,2.45vw,42px)}
+.spec p,.copy{color:#565d5c}
+.part{border-top:var(--line);padding:13px 0;display:grid;align-items:center;grid-template-columns:56px 1fr 24px;text-align:left;width:100%;gap:14px;line-height:1.35;font-size:14px;font-weight:700}
+.part img{height:52px;border-radius:3px}
+.part b{font-size:22px;font-weight:400;text-align:right}
+.spec .actions>*{flex:1;font-size:13px;font-weight:bold;padding:14px 8px;text-align:center;border:var(--line)}
+.spec .actions{gap:7px}
+.spec .dark{width:100%}
+.block{padding:clamp(46px,6vw,110px) var(--pad)}
+.top{margin-bottom:32px;align-items:flex-end;flex-wrap:wrap}
+.top .tag{margin-bottom:16px}
+.graphite{background:#303335;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px}
+.tile{text-align:left;display:block;position:relative;width:100%}
+.tile img,.tile video{aspect-ratio:1.24;background:#dadbd9}
+.tile img{transition:transform .5s}
+.tile span{display:block;overflow:hidden}
+.tile:hover img{transform:scale(1.04)}
+.tile b{display:block;font-size:16px;letter-spacing:-.4px;margin-top:12px}
+.tile b:after{content:"↗";float:right}
+.tile:hover{opacity:1}
+.graphite .tile video{aspect-ratio:1.45;object-fit:contain;background:#161819}
+.more{margin:30px auto 0;display:block;border:1px solid;padding:12px 22px;font-weight:700}
+.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 5vw}
+.subgrid a,details{border-top:var(--line);padding:20px 0;font-size:18px;font-weight:600}
+.subgrid a:after{content:"↗";float:right}
+.split{display:grid;grid-template-columns:1fr 1.22fr;gap:6vw}
+.split h2{margin:17px 0 24px}
+.split p{max-width:49ch}
+.split .actions{margin-top:25px;flex-wrap:wrap}
+summary{cursor:pointer}
+details p{font-size:15px;font-weight:400;margin-top:10px}
+.review{background:#e9eae7}
+.quote{background:#26292b;color:white}
+.quote .tag{color:#ffdb4e}
+.quote label,.stage label{font-weight:600;font-size:14px;display:block}
+.quote input,.quote select,.quote textarea,.stage select{width:100%;min-width:0;display:block;border:1px solid #737779;background:#fff;color:#202223;margin:6px 0 16px;padding:13px 10px;font-size:16px;border-radius:3px}
+.quote form,.quote .tpForm,.split>*{min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.quote button{width:100%}
+.quote form p{font-size:13px;color:#d4d6d5;margin-top:12px}
+.quote #tpColorBox a{display:none}
+.quote .ghost{margin-top:20px}
+.quote textarea{resize:vertical}
+footer{padding:32px var(--pad);background:#181a1b;color:white}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:14px 24px;font-size:13px;padding:0;margin:20px 0}
+dialog{width:min(760px,94vw);max-height:92svh;border:0;padding:22px;background:#fafafa;color:var(--ink)}
+dialog::backdrop{background:#111b}
+dialog img{max-height:60vh;object-fit:contain;background:#eee}
+dialog .row{margin-bottom:16px}
+dialog p{margin:12px 0}
+canvas{display:block;width:100%;aspect-ratio:1.55;touch-action:none;cursor:grab;background:radial-gradient(white,#e4e6e5)}
+.stage .actions{justify-content:center;flex-wrap:wrap;margin-top:12px;gap:7px}
+.stage input{width:100%}
+.stage{text-align:center}
+.stage select{max-width:320px;margin:8px auto}
+.mobile{display:none}
+[hidden]{display:none!important}
 
-    <header class="topbar" id="topbar">
-      <a href="#inicio" class="brand">
-        <img src="images/logo.png" alt="Logo Tolepar" class="brand-logo" width="56" height="56" decoding="async" />
-        <span>Tolepar Metalúrgica</span>
-      </a>
+@media(max-width:1000px){.hero{min-height:0}
+.intro p{font-size:14px}
+.spec{gap:12px}
+.track{height:290px}
+header .tag{display:none}
+.split{gap:4vw}
+.controls{padding:0 20px}
+.part{padding:10px 0}
+}
 
-      <button id="menuBtn" class="menu-btn" type="button" aria-label="Abrir menu">
-        &#9776;
-      </button>
+@media(max-width:760px){.hero,.split{grid-template-columns:100%}
+.hero{display:block}
+.spec{border:0;border-top:var(--line);padding:24px var(--pad);gap:14px}
+.mobile{display:block}
+header{flex-wrap:wrap;gap:12px;padding:12px var(--pad)}
+.logo img{width:44px;height:44px}
+nav{display:none;flex-basis:100%;flex-wrap:wrap;gap:16px;padding:12px 0}
+nav.on{display:flex}
+.studio{padding:26px 0 14px}
+.intro h1{font-size:clamp(30px,7vw,44px)}
+.track{height:clamp(230px,60vw,340px)}
+.slide svg{width:83%}
+.slide:not(.current){transform:translateX(calc(var(--pos)*61%)) scale(.6)}
+.grid{grid-template-columns:1fr 1fr;gap:22px 12px}
+.grid .tile:first-child{grid-column:1/-1}
+.tile b{font-size:14px}
+.subgrid{grid-template-columns:1fr;gap:0}
+.subgrid a,details{font-size:16px}
+.split{gap:28px}
+.hint{margin-top:4px}
+.top{margin-bottom:22px}
+#films{grid-template-columns:1fr}
+.circle{font-size:18px}
+.quote select{font-size:16px;max-width:100%}
+.spec .actions>*{font-size:14px}
+.part img{height:45px}
+dialog{padding:14px}
+.stage .actions{gap:3px}
+.stage .ghost{padding:8px}
+.controls{gap:9px}
+.pair{gap:8px}
+.block{padding:44px var(--pad)}
+}
 
-      <nav id="mainNav" class="nav">
-        <a href="#avaliacoes">Avaliações</a>
-        <a href="#portas-de-enrolar">Portas de enrolar</a>
-        <a href="#portfolio">Portfólio</a>
-        <a href="portoes-flutuantes.html">Portões flutuantes</a>
-        <a href="calhas-e-rufos.html">Calhas e rufos</a>
-        <a href="#simulador">Orçamento e 3D</a>
-        <a href="#contato">Contato</a>
-        <a href="suportes-ar-condicionado.html">Suportes de ar</a>
-        <a href="motores-para-portoes.html">Motores</a>
-      </nav>
-
-      <div class="model-switch" aria-label="Selecionar modelo visual do site">
-        <label for="siteModel">Modelo</label>
-        <select id="siteModel" name="siteModel">
-          <option value="model-1">Modelo 1</option>
-          <option value="model-2">Modelo 2</option>
-        </select>
-      </div>
-  
-    </header>
-
-    <main>
-      <style>
-#topbar .model-switch,#topbar .slogan-oficial,#evelyn-bubble{display:none!important}
-#topbar{background:#111619!important;min-height:0!important;height:auto!important;padding:14px 4%!important}
-#topbar .brand{color:white!important}#topbar .nav a{font-size:14px}
-.tp,.tp *{box-sizing:border-box}.tp{font:16px/1.55 system-ui,sans-serif;text-align:left;color:#f6f7f8;background:#12181c;letter-spacing:normal;scroll-margin-top:105px;padding:clamp(32px,5vw,82px) 5%;position:relative}
-.tp .wrap{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 1.1fr;gap:5%;align-items:center}
-.tp h1,.tp h2{color:inherit;text-transform:none;font:750 clamp(32px,4.3vw,66px)/1.04 system-ui;letter-spacing:-.045em;margin:18px 0;text-align:left}
-.tp h2{font-size:clamp(28px,3vw,46px)}
-.tp small{font:bold 12px/1.6 system-ui;letter-spacing:2px;text-transform:uppercase;color:#ffcb37}
-.tp p{color:inherit;font:inherit;opacity:.88;margin:15px 0 22px;max-width:52ch}
-.tp .actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
-.tp a,.tp button{font:bold 15px/1.3 system-ui;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#14181d;text-decoration:none;padding:15px 19px;border-radius:7px;border:1px solid transparent;min-height:46px}
-.tp a,.tp button{background:#ffcb37}.tp .ghost{background:transparent;color:inherit;border-color:#879097}.tp a:hover,.tp button:hover{background:white;color:#171c1f}
-.tp figure{margin:0;position:relative}.tp figure img{display:block;width:100%;height:clamp(330px,34vw,510px);object-fit:cover;border-radius:12px}
-.tp figcaption{position:absolute;bottom:14px;left:14px;background:#10161de6;padding:7px 13px;font-size:13px;border-left:3px solid #ffcb37;color:white}
-.tp.light{background:#edf0f1;color:#142027}.tp.light small{color:#535d62}
-.tp select,.tp input{width:100%;padding:12px 10px;border:1px solid #94a1a8;border-radius:6px;background:white;color:#141b1e;font:16px system-ui;margin:5px 0 14px;min-height:46px}
-.tp label{font:bold 14px system-ui;display:block}.tp canvas{display:block;width:100%;aspect-ratio:1.55;touch-action:none;cursor:grab}
-.tp .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tp .stage{background:radial-gradient(ellipse at center,#fff,#cdd4d8);border-radius:14px;padding:12px;text-align:center}
-.tp .stage .actions{justify-content:center}.tp .stage p{margin:10px auto;font-size:13px}
-.tp form{margin:0}.tp details{padding:14px 0}.tp summary{cursor:pointer}
-@media(max-width:900px){.tp .wrap{grid-template-columns:1fr;gap:24px}.tp figure img{height:auto;max-height:420px}.tp{padding:32px 5%}.tp .actions>*{flex:auto}.tp .stage{padding:7px}.tp .stage button{padding:12px}}
-</style>
-<section class="tp" id="inicio"><div class="wrap"><div><small>Metalúrgica Tolepar &nbsp; / &nbsp; Toledo · PR</small>
-<h1>Portas de enrolar automáticas</h1>
-<p>Revenda, entrega e instalação em todo o Paraná. Envie a cidade, as medidas aproximadas e, se possível, uma foto do local.</p>
-<div class="actions"><a href="#simulador">Escolher serviço e pedir orçamento ↓</a><a class="ghost" href="https://wa.me/5545999927688?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Tolepar%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar no WhatsApp ↗</a></div>
-<p><a class="ghost" href="#portfolio">Ver obras</a> <a class="ghost" href="#avaliacoes">Avaliações</a></p></div>
-<figure><img src="images/produtos-tolepar/porta-de-enrolar-pronta.webp" alt="Porta de enrolar da Tolepar instalada em fachada clara" fetchpriority="high"><figcaption>Porta de enrolar · Chapa fechada</figcaption></figure></div></section>
-<section class="tp light" id="simulador"><div class="wrap">
-<div class="stage" id="tpStage" style="scroll-margin-top:25px"><canvas id="tp3d" width="1050" height="680" aria-label="Modelo tridimensional ilustrativo. Use os controles para girar e abrir."></canvas>
-<div class="actions"><button type="button" class="ghost" id="tpLeft" aria-label="Girar à esquerda">↶</button><button type="button" id="tpOpen">Abrir</button><button type="button" class="ghost" id="tpRight" aria-label="Girar à direita">↷</button><button type="button" class="ghost" id="tpReset">Restaurar</button></div>
-<p>Arraste para girar 360° · Modelo ilustrativo, sem escala</p><label>Zoom<input id="tpZoom" type="range" min="65" max="165" value="100"></label></div>
-<figure id="tpPhoto" hidden><img id="tpSample" alt=""><figcaption id="tpCaption"></figcaption></figure><div class="tpForm"><small>Orçamento pelo WhatsApp</small><h2>O que você precisa?</h2><p id="tpArea">Portas de enrolar em todo o Paraná.</p>
-<form id="tpQuote" target="_blank" action="https://wa.me/5545999927688" method="get" rel="noopener">
-<label>Produto ou serviço<select id="tpProduct"><optgroup label="Portas, portões e motores"><option>Porta de enrolar automática</option><option>Portão deslizante flutuante</option><option>Portão de correr</option><option>Portão basculante</option><option>Portão industrial</option><option>Motor para portão</option></optgroup><optgroup label="Chapas e coifas • Toledo e região"><option>Calha</option><option>Rufo</option><option>Capa de muro</option><option>Capa metálica</option><option>Coifa</option><option>Pingadeira</option><option>Cumeeira</option><option>Arremate de água-furtada</option></optgroup><optgroup label="Estruturas e coberturas"><option>Estrutura metálica</option><option>Estrutura para garagem residencial</option><option>Cobertura metálica</option><option>Estrutura para galpão</option><option>Treliça metálica</option></optgroup><optgroup label="Escadas e proteção"><option>Escada simples (reta)</option><option>Escada caracol</option><option>Escada com patamar</option><option>Escada industrial</option><option>Corrimão</option><option>Guarda-corpo</option><option>Grade</option><option>Grade para janela</option></optgroup><optgroup label="Outros serviços"><option>Suporte para ar-condicionado</option><option>Carrinho para construção</option><option>Outro serviço sob medida</option></optgroup></select></label>
-<div id="tpColorBox"><a href="#tpStage" class="ghost" style="margin:0 0 12px">Ver simulador 360°</a><label>Cor de referência<select id="tpColor"><option>Grafite</option><option>Branco</option><option>Preto</option><option>Marrom</option></select></label></div>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+*{transition:none!important}
+}
+</style></head>
+<body><header id="inicio"><a class="logo" href="#inicio"><img src="images/logo.png" alt=""> <span>TOLEPAR<em>METALÚRGICA</em></span></a><button class="mobile ghost" id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav"><a href="#produtos">Produtos</a><a href="#portfolio">Obras</a><a href="#videos">Vídeos</a><a href="#servicos">Serviços</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></nav><span class="tag">Toledo · PR</span></header>
+<main>
+<section class="hero" id="produtos"><div class="studio"><div class="intro"><div class="tag" id="region">Todo o Paraná</div><h1 id="product" aria-live="polite">Portas de enrolar</h1><p id="description">Revenda, entrega e instalação de portas automáticas.</p></div>
+<div class="track" id="track" style="cursor:grab"></div><div class="hint">Ilustração interativa · Deslize para trocar o produto</div>
+<div class="controls"><button id="back" class="circle" aria-label="Produto anterior">←</button><div class="dots" id="dots"></div><span class="index" id="count">01 / 05</span><button id="next" class="circle" aria-label="Próximo produto">→</button></div></div>
+<aside class="spec" id="portas-de-enrolar"><div class="row"><small>Detalhes do produto</small><small>03</small></div><h2 id="partTitle">Conheça as peças</h2><div id="parts"></div><div class="actions"><button id="separate" aria-pressed="false">Separar peças</button><button id="rotate">Girar em 360°</button></div><button class="dark" id="project">Ver obra instalada <span>↗</span></button></aside></section>
+<section class="block" id="portfolio"><div class="top"><div><div class="tag">Portfólio da Tolepar</div><h2>Obras e acabamentos</h2></div><span class="copy">Toque nas fotos para ampliar.</span></div><div class="grid" id="photos"></div><button class="more" id="morePics">Ver mais fotos ↓</button></section>
+<section class="block graphite" id="videos"><div class="top"><div><div class="tag">Da oficina à instalação</div><h2>Em movimento</h2></div></div><div class="grid" id="films"></div><button class="more" id="moreFilms">Ver mais vídeos ↓</button></section>
+<section class="block" id="servicos"><div class="top"><div><div class="tag">Serralheria sob medida</div><h2>Outros serviços</h2></div></div><div class="subgrid"><a href="portoes-flutuantes.html">Portões flutuantes</a><a href="calhas-e-rufos.html">Calhas e rufos</a><a href="motores-para-portoes.html">Motores para portões</a><a href="suportes-ar-condicionado.html">Suportes para ar-condicionado</a></div></section>
+<section class="block split review" id="sobre"><div><div class="tag">Metalúrgica Tolepar</div><h2>Feito em Toledo</h2><p>Na nossa oficina, fabricamos escadas, grades e estruturas metálicas para casas, lojas e galpões. Também revendemos e instalamos portas de enrolar automáticas em todo o Paraná.</p></div><div id="calhas-rufos"><h3>Calhas, rufos, capas e coifas</h3><p style="margin:16px 0">Fabricamos essas peças para Toledo e região. Também fazemos pingadeiras, cumeeiras e arremates sob medida.</p><div class="actions" id="avaliacoes"><a class="ghost" href="https://www.google.com/maps/place/Metal%C3%BArgica+Tolepar/@-24.7346392,-53.729395,17z/data=!3m1!4b1!4m6!3m5!1s0x94f3bf99a8e21305:0x1312f92cd1f07061!8m2!3d-24.7346392!4d-53.729395!16s%2Fg%2F11v08y3pv3" target="_blank" rel="noopener">Avaliar no Google ↗</a><a href="https://wa.me/5545999927688?text=Gostaria%20de%20comentar%20sobre%20um%20servi%C3%A7o." target="_blank" rel="noopener">Comentar em particular ↗</a></div></div></section>
+<section class="block split" id="faq"><div><div class="tag">Antes de escolher</div><h2>Dúvidas frequentes</h2></div><div><details open><summary>Posso comprar a porta sem instalação?</summary><p>Sim. Informe se precisa apenas da porta ou se deseja incluir a montagem. Atendemos todo o Paraná com portas de enrolar.</p></details><details><summary>Quais medidas preciso enviar?</summary><p>Para portas e portões, indique a largura e a altura aproximadas do vão em metros. Se ainda não tiver as medidas, mande uma foto pelo WhatsApp.</p></details><details><summary>Qual a diferença entre as lâminas?</summary><p>A chapa fechada dá privacidade. A microperfurada permite ver parte do interior mesmo com a porta fechada.</p></details><details><summary>Vocês atendem minha cidade?</summary><p>Portas de enrolar em todo o Paraná. Calhas, rufos, capas e coifas somente em Toledo e região. Para os demais serviços, informe a cidade para consultar a disponibilidade.</p></details></div></section>
+<section class="block split quote" id="simulador"><div><div class="tag">Atendimento pelo WhatsApp</div><h2 id="orcamento">Peça um orçamento</h2><p id="tpArea"></p><a class="ghost" target="_blank" rel="noopener" href="https://wa.me/5545999927688?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Tolepar.">Falar direto com a equipe ↗</a></div><div class="tpForm"><form id="tpQuote" target="_blank" action="https://wa.me/5545999927688" method="get" rel="noopener">
+<label>Produto ou serviço<select id="tpProduct"><optgroup label="Portas, portões e motores"><option>Porta de enrolar automática</option>
+<option>Portão deslizante flutuante</option>
+<option>Portão de correr</option>
+<option>Portão basculante</option>
+<option>Portão industrial</option>
+<option>Motor para portão</option></optgroup><optgroup label="Chapas e coifas • Toledo e região"><option>Calha</option>
+<option>Rufo</option>
+<option>Capa de muro</option>
+<option>Capa metálica</option>
+<option>Coifa</option>
+<option>Pingadeira</option>
+<option>Cumeeira</option>
+<option>Arremate de água-furtada</option></optgroup><optgroup label="Estruturas e coberturas"><option>Estrutura metálica</option>
+<option>Estrutura para garagem residencial</option>
+<option>Cobertura metálica</option>
+<option>Estrutura para galpão</option>
+<option>Treliça metálica</option></optgroup><optgroup label="Escadas e proteção"><option>Escada simples (reta)</option>
+<option>Escada caracol</option>
+<option>Escada com patamar</option>
+<option>Escada industrial</option>
+<option>Corrimão</option>
+<option>Guarda-corpo</option>
+<option>Grade</option>
+<option>Grade para janela</option></optgroup><optgroup label="Outros serviços"><option>Suporte para ar-condicionado</option>
+<option>Carrinho para construção</option>
+<option>Outro serviço sob medida</option></optgroup></select></label>
+<div id="tpColorBox"><label>Cor de referência<select id="tpColor"><option>Grafite</option>
+<option>Branco</option>
+<option>Preto</option>
+<option>Marrom</option></select></label></div>
 <div class="pair"><label>Largura (m)<input type="text" inputmode="decimal" maxlength="6" pattern="[0-9]{1,3}([,.][0-9]{1,2})?" placeholder="Ex. 3,50" id="tpW"></label><label>Altura (m)<input type="text" inputmode="decimal" maxlength="6" pattern="[0-9]{1,3}([,.][0-9]{1,2})?" placeholder="Ex. 2,40" id="tpH"></label></div>
 <label>Cidade<input id="tpCity" maxlength="60" placeholder="Ex. Toledo"></label>
-<label>Detalhes do pedido (opcional)<textarea id="tpDetails" maxlength="400" rows="3"></textarea></label><input type="hidden" name="text" id="tpMsg" value="Olá, vim pelo site da Tolepar e quero um orçamento."><button type="submit">Pedir orçamento no WhatsApp ↗</button><p style="font-size:14px">Medidas opcionais. Confira a mensagem no WhatsApp antes de enviar.</p></form></div></div></section><script>
+<label>Detalhes do pedido (opcional)<textarea id="tpDetails" maxlength="400" rows="3"></textarea></label><input type="hidden" name="text" id="tpMsg" value="Olá, vim pelo site da Tolepar e quero um orçamento."><button type="submit">Pedir orçamento no WhatsApp ↗</button><p style="font-size:14px">Medidas opcionais. Confira a mensagem no WhatsApp antes de enviar.</p></form></div></section>
+</main>
+<footer id="contato"><div class="row"><b>METALÚRGICA TOLEPAR</b><a href="#inicio">Voltar ao topo ↑</a></div><ul class="contact-list">
+            <li>Toledo - PR</li>
+            <li><a href="https://wa.me/5545999927688?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tolepar%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">WhatsApp: (45) 99992-7688</a></li>
+            <li><a href="mailto:toleparmetalurgica29@gmail.com">toleparmetalurgica29@gmail.com</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=100063797852060" target="_blank" rel="noopener noreferrer">Facebook da Tolepar</a></li>
+            <li><a href="https://www.instagram.com/toleparmetalurgica/" target="_blank" rel="noopener noreferrer">Instagram da Tolepar</a></li>
+            <li><a href="https://www.tiktok.com/@bemestaremfoco09" target="_blank" rel="noopener noreferrer">TikTok da Tolepar</a></li>
+            <li><a href="https://www.youtube.com/@toleparmetalurgica" target="_blank" rel="noopener noreferrer">YouTube da Tolepar</a></li>
+          </ul></footer>
+<dialog id="detail"><div class="row"><h3 id="detailTitle"></h3><button class="circle" id="close" aria-label="Fechar">×</button></div><div id="visual"><img id="focusImg" alt=""><p id="detailCopy"></p></div><div id="spin" hidden><div class="stage" id="tpStage" style="scroll-margin-top:25px"><canvas id="tp3d" width="1050" height="680" aria-label="Modelo tridimensional ilustrativo. Use os controles para girar e abrir."></canvas>
+<div class="actions"><button type="button" class="ghost" id="tpLeft" aria-label="Girar à esquerda">↶</button><button type="button" id="tpOpen">Abrir</button><button type="button" class="ghost" id="tpRight" aria-label="Girar à direita">↷</button><button type="button" class="ghost" id="tpReset">Restaurar</button></div>
+<p>Arraste para girar 360° · Modelo ilustrativo, sem escala</p><label>Zoom<input id="tpZoom" type="range" min="65" max="165" value="100"></label></div>
+<label>Cor ilustrativa<select id="finish"><option>Grafite</option>
+<option>Branco</option>
+<option>Preto</option>
+<option>Marrom</option></select></label></div></dialog>
+<script>
 (function(){
-const el=id=>document.getElementById('tp'+id), c=el('3d'),ctx=c.getContext('2d'),prod=el('Product'),color=el('Color'),zoom=el('Zoom');
+const pics=[["images/logo.png",""],
+["images/logo.png","Logo Tolepar"],
+["images/produtos-tolepar/porta-de-enrolar-pronta.webp","Porta de enrolar da Tolepar instalada em fachada clara"],
+["images/produtos-tolepar/porta-de-enrolar-pronta.webp","Porta de enrolar escura de chapa fechada instalada em uma fachada clara"],
+["images/acervo-tolepar/portas-instaladas.webp","Portas de enrolar instaladas lado a lado"],
+["images/produtos-tolepar/laminas.webp","Lâminas fechadas e microperfuradas na oficina"],
+["images/produtos-tolepar/acionamento.webp","Conjunto de acionamento automático na oficina"],
+["images/produtos-tolepar/perfis.webp","Perfis e acabamentos na oficina"],
+["images/acervo-tolepar/portao-flutuante-foto.webp","Portão flutuante verde instalado pela Tolepar"],
+["images/acervo-tolepar/perfis-de-chapa-dobrada.webp","Perfis de chapa dobrada na oficina da Tolepar"],
+["images/avatar-tolepar-oficina.webp","Ilustração do avatar da Tolepar, de uniforme preto e amarelo na oficina"],
+["images/acervo-tolepar/estrutura-galpao.webp","Vista ampla das treliças metálicas de um galpão"],
+["images/acervo-tolepar/estrutura-perspectiva-pilares.webp","Vigas metálicas alinhadas sobre pilares em obra industrial"],
+["images/acervo-tolepar/escada-industrial-amarela.webp","Escada industrial amarela com corrimãos e plataforma"],
+["images/acervo-tolepar/escada-acesso-externo.webp","Escada metálica fixa para acesso externo"],
+["images/projetos/portao-galpao.webp","Fechamento metálico para acesso a galpão"],
+["images/projetos/portao-residencial.webp","Portão residencial e grade de fachada"],
+["images/projetos/grade-protecao.webp","Grade de proteção para janela"],
+["images/projetos/escada-metalica.webp","Escada metálica interna"],
+["images/projetos/corrimao.webp","Corrimão metálico em área externa"],
+["images/portfolio-ampliado/cobertura-compacta.webp","Cobertura metálica compacta"],
+["images/portfolio-ampliado/galpao-lateral.webp","Fechamento lateral de galpão"],
+["images/portfolio-ampliado/montagem-cobertura.webp","Montagem da estrutura de cobertura"],
+["images/portfolio-ampliado/arremate-cobertura.webp","Arremate metálico de cobertura"],
+["images/portfolio-ampliado/portao-basculante.webp","Portão basculante de garagem"],
+["images/portfolio-ampliado/fechamento-fachada.webp","Portão basculante e fechamento de fachada"],
+["images/portfolio-ampliado/portao-laminas-horizontais.webp","Portão residencial de lâminas horizontais"],
+["images/portfolio-ampliado/grade-ornamental.webp","Grade metálica ornamental"],
+["images/portfolio-ampliado/grade-oficina.webp","Grade de barras verticais em oficina"],
+["images/portfolio-ampliado/corrimao-passagem.webp","Corrimão em passagem externa"],
+["images/portfolio-ampliado/grade-janela-fachada.webp","Grade de janela com desenho geométrico"],
+["images/portfolio-ampliado/paineis-grade.webp","Painéis de grade metálica em oficina"],
+["images/acervo-tolepar/trelicas-em-montagem.webp","Treliças metálicas em montagem"],
+["images/acervo-tolepar/estrutura-em-fabricacao.webp","Estrutura metálica em fabricação"],
+["images/acervo-tolepar/estrutura-galpao.webp","Estrutura de cobertura para galpão"],
+["images/acervo-tolepar/grade-fachada-serralheria.webp","Portão e grade metálica de fachada"],
+["images/acervo-tolepar/vao-portao-industrial.webp","Portão industrial instalado em galpão"],
+["images/acervo-tolepar/painel-laminas-oficina.webp","Painel metálico de lâminas em oficina"],
+["images/acervo-tolepar/portao-grade-oficina.webp","Portão metálico com trecho vazado"],
+["images/acervo-tolepar/pecas-serralheria.webp","Peças metálicas em bancada"],
+["images/acervo-tolepar/perfis-na-oficina.webp","Perfis e quadros metálicos em preparação"],
+["images/acervo-tolepar/escada-acesso-oficina.webp","Escada de acesso em preparação"],
+["images/acervo-tolepar/escada-industrial-amarela.webp","Escada industrial instalada"],
+["images/acervo-tolepar/escada-acesso-externo.webp","Escada metálica em área externa"],
+["images/acervo-tolepar/pecas-em-arco.webp","Peças de serralheria curvadas"],
+["images/acervo-tolepar/grade-em-preparacao.webp","Grade metálica em preparação"],
+["images/acervo-tolepar/portao-horizontal-instalado.webp","Portão metálico de fechamento horizontal"],
+["images/acervo-tolepar/modulo-metalico-oficina.webp","Módulo de fechamento na oficina"],
+["images/acervo-tolepar/conjunto-de-quadros.webp","Conjunto metálico com barras verticais"],
+["images/acervo-tolepar/conjunto-coberturas-vista-geral.webp","Vista geral de coberturas em execução"],
+["images/logo.png","Logo Tolepar"]],films=[["videos/porta-enrolar.mp4","images/acervo-tolepar/portas-instaladas.webp","Porta de enrolar automática",null],
+["videos/calhas.mp4","images/acervo-tolepar/perfis-de-chapa-dobrada.webp","Calhas e rufos",null],
+["videos/portao-flutuante.mp4","images/acervo-tolepar/portao-flutuante-foto.webp","Portão flutuante",null],
+["images/acervo-tolepar/porta-garagem.mp4","images/acervo-tolepar/porta-garagem.webp","Porta automática de garagem em funcionamento",null],
+["images/videos-facebook/507993891721643.mp4","images/videos-facebook/507993891721643.webp","Porta de enrolar instalada",null],
+["images/produtos-tolepar/portao-flutuante-1.mp4","images/produtos-tolepar/portao-flutuante-1.webp","Portão flutuante, vista pela entrada",null],
+["images/videos-facebook/1158475815118910.mp4","images/videos-facebook/1158475815118910.webp","Escada metálica interna com patamar",null],
+["images/videos-facebook/1451011079176888.mp4","images/videos-facebook/1451011079176888.webp","Escada metálica de uso industrial",null],
+["images/videos-facebook/1430763964460392.mp4","images/videos-facebook/1430763964460392.webp","Escada metálica e guarda-corpo",null],
+["images/videos-facebook/1323401725013061.mp4","images/videos-facebook/1323401725013061.webp","Escada residencial de estrutura metálica",null],
+["images/videos-facebook/923792885620991.mp4","images/videos-facebook/923792885620991.webp","Guarda-corpo no encontro da escada",null],
+["images/videos-facebook/538896462474873.mp4","images/videos-facebook/538896462474873.webp","Escada caracol",null],
+["images/videos-facebook/563222253356124.mp4","images/videos-facebook/563222253356124.webp","Corrimão e guarda-corpo com pintura epóxi",null],
+["images/videos-facebook/965854417532621.mp4","images/videos-facebook/965854417532621.webp","Corrimão e proteção na escada",null],
+["images/videos-facebook/712062300956421.mp4","images/videos-facebook/712062300956421.webp","Grade metálica de barras verticais",null],
+["images/videos-facebook/979105463806369.mp4","images/videos-facebook/979105463806369.webp","Fechamento metálico de acesso",null],
+["images/videos-facebook/1078280813278960.mp4","images/videos-facebook/1078280813278960.webp","Proteção metálica em área de lazer",null],
+["images/videos-facebook/779697080713967.mp4","images/videos-facebook/779697080713967.webp","Fechamento de lâminas horizontais",null],
+["images/videos-facebook/1038296950571247.mp4","images/videos-facebook/1038296950571247.webp","Portão de grade instalado",null],
+["images/videos-facebook/237735439335115.mp4","images/videos-facebook/237735439335115.webp","Fechamento metálico junto à fachada",null],
+["images/videos-facebook/2941434175996321.mp4","images/videos-facebook/2941434175996321.webp","Portão basculante em funcionamento",null],
+["images/videos-facebook/981454093715795.mp4","images/videos-facebook/981454093715795.webp","Portão e grade de fachada",null],
+["images/videos-facebook/848437817200184.mp4","images/videos-facebook/848437817200184.webp","Portão metálico de duas folhas",null],
+["images/videos-facebook/311508411932179.mp4","images/videos-facebook/311508411932179.webp","Portão metálico visto pela lateral",null],
+["images/videos-facebook/1795361250925907.mp4","images/videos-facebook/1795361250925907.webp","Grade de proteção em área externa",null],
+["images/videos-facebook/933376178066166.mp4","images/videos-facebook/933376178066166.webp","Perfis preparados na oficina",null],
+["images/videos-facebook/965873155259569.mp4","images/videos-facebook/965873155259569.webp","Conjuntos metálicos em fabricação",null],
+["images/videos-facebook/955271302777537.mp4","images/videos-facebook/955271302777537.webp","Serralheria na oficina da Tolepar",null],
+["images/videos-facebook/1375704596422787.mp4","images/videos-facebook/1375704596422787.webp","Visita a uma área de obra",null],
+["images/videos-facebook/1539412656813796.mp4","images/videos-facebook/1539412656813796.webp","Trabalho com perfis metálicos",null],
+["images/videos-facebook/1224536921977870.mp4","images/videos-facebook/1224536921977870.webp","Projeto comercial do acervo",null],
+["images/videos-facebook/580850463194595.mp4","images/videos-facebook/580850463194595.webp","Fabricação e montagem de estruturas",null],
+["images/videos-facebook/3126681954083670.mp4","images/videos-facebook/3126681954083670.webp","Preparação de uma estrutura em bancada",null],
+["images/videos-facebook/348793366456796.mp4","images/videos-facebook/348793366456796.webp","Soldagem de estrutura metálica",null],
+["images/portfolio-ampliado/materiais-porta-de-enrolar.mp4","images/produtos-tolepar/laminas.webp","Materiais e componentes de uma porta de enrolar na oficina da Tolepar",null],
+["images/acervo-tolepar/portao-industrial.mp4","images/acervo-tolepar/portao-industrial.webp","Portão industrial fechando o vão do galpão",null],
+["images/acervo-tolepar/detalhe-folha-industrial.mp4","images/acervo-tolepar/detalhe-folha-industrial.webp","Portão industrial visto de perto",null],
+["images/acervo-tolepar/portao-industrial-vista-interna.mp4","images/acervo-tolepar/portao-industrial-vista-interna.webp","Vista interna do portão industrial",null],
+["images/acervo-tolepar/estrutura-perspectiva-pilares.mp4","images/acervo-tolepar/estrutura-perspectiva-pilares.webp","Estrutura metálica entre pilares",null],
+["images/acervo-tolepar/montagem-trelica-cobertura.mp4","images/acervo-tolepar/montagem-trelica-cobertura.webp","Posicionamento de treliça na cobertura",null],
+["images/acervo-tolepar/montagem-vista-interna.mp4","images/acervo-tolepar/montagem-vista-interna.webp","Montagem de cobertura vista por dentro",null],
+["images/acervo-tolepar/cobertura-lateral-em-obra.mp4","images/acervo-tolepar/cobertura-lateral-em-obra.webp","Vista lateral da estrutura em obra",null],
+["images/acervo-tolepar/estrutura-do-lado-externo.mp4","images/acervo-tolepar/estrutura-do-lado-externo.webp","Vigas da cobertura vistas do exterior",null],
+["images/acervo-tolepar/montagem-cobertura-registro-completo.mp4","images/acervo-tolepar/montagem-cobertura-registro-completo.webp","Montagem de cobertura em andamento",null],
+["images/acervo-tolepar/trelicas-e-pecas-na-obra.mp4","images/acervo-tolepar/trelicas-e-pecas-na-obra.webp","Preparação das treliças no canteiro",null],
+["images/acervo-tolepar/montagem-panoramica.mp4","images/acervo-tolepar/montagem-panoramica.webp","Panorama da montagem da estrutura",null],
+["images/acervo-tolepar/montagem-de-trelica-na-lateral.mp4","images/acervo-tolepar/montagem-de-trelica-na-lateral.webp","Montagem de treliça na lateral da obra",null],
+["images/avatar-tolepar-portas-enrolar-texto-amarelo.mp4","images/avatar-tolepar-portas-enrolar.webp","O avatar da Tolepar apresenta as portas de enrolar automáticas","images/avatar-tolepar-portas-enrolar.vtt"],
+["images/avatar-tolepar-calhas-rufos-texto-amarelo.mp4","images/avatar-tolepar-calhas-rufos.webp","Vídeo do avatar da Tolepar sobre calhas e rufos","images/avatar-tolepar-calhas-rufos.vtt"]];
+const $=id=>document.getElementById(id),repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+function metal(i){
+const paint=(x,y,w,h,fill='metal',rx=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+(fill.startsWith('#')?fill:'url(#'+fill+i+')')+'"/>',path=(points,fill)=>'<polygon points="'+points+'" fill="'+fill+'"/>',piece=(n,s)=>'<g data-piece="'+n+'">'+s+'</g>',grad=(id,colors,h)=>'<linearGradient id="'+id+i+'" x2="'+(h?1:0)+'" y2="'+(h?0:1)+'">'+colors.split(' ').map((c,j,arr)=>'<stop offset="'+j/(arr.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>';
+let defs=grad('metal','93999b 52585d 43494d 383d41 383d40 282e32 15191c 676c70 272c30')+grad('post','181b1d 53595d 777d81 505558 373c40 1e2226 7f8588 373a3d',true)+grad('head','b1b5b7 747a7f 636a71 434a50 292f33 171a1d')+grad('silver','d8dcdf a5aaad f4f5f5 959b9e 606469')+grad('veil','ffffff 111820 b8c1c4 303538 55595c',true);
+let parts='';
+if(i===0){
+parts=piece(1,paint(107,86,386,254,'#24272a')+repeat(23,j=>paint(108,87+j*10.9,386,10.95))+ '<g opacity=".17">'+paint(108,87,385,251,'veil')+'</g>'+paint(105,333,392,11,'head')+paint(106,344,390,5,'#191b1d'))+
+piece(2,paint(90,73,21,279,'post')+paint(490,73,21,279,'post')+path('511,74 524,64 524,342 511,352','#26292c')+repeat(3,j=>'<circle cx="96" cy="'+(126+j*96)+'" r="1.65" fill="#c6c9ce"/><circle cx="504" cy="'+(126+j*96)+'" r="1.65" fill="#bbb"/>'))+
+piece(0,path('81,52 100,37 532,37 518,52','#868c90')+path('518,52 532,37 532,83 518,98','#25292c')+paint(81,52,437,46,'head',1)+paint(83,53,433,1,'#bfc4c7')+paint(82,93,435,5,'#1e2123')+paint(456,66,44,14,'#252727')+paint(458,68,3,10,'#ffd233')+'<text x="464" y="76" font-size="7" font-weight="bold" fill="white">TOLEPAR</text>')}
+if(i===1)parts=piece(1,repeat(18,j=>paint(51,100+12.5*j,498,12.1)))+piece(2,repeat(4,j=>paint(42+j*168,91,14,255,'post'))+paint(42,332,518,20,'head'))+piece(0,paint(42,85,518,16,'head')+path('42,85 56,76 573,76 560,85','#81868a')+path('560,85 573,76 573,339 560,352','#1e2427'));
+if(i===2)parts=piece(2,repeat(3,j=>paint(120+188*j,93,12,177,'post'))+paint(127,260,380,11))+piece(1,repeat(3,j=>paint(38+186*j,158,16,195,'post'))+paint(38,150,389,17,'head')+path('426,150 531,84 531,102 426,167','#353b3f'))+piece(0,path('30,148 140,70 544,70 435,148','#c1c5c6')+repeat(27,j=>'<path d="M'+(35+15*j)+' 147l110 -77" stroke="#676d71" stroke-width="4"/>')+paint(29,145,411,11)+path('440,145 544,70 544,82 440,156','#282d2f'));
+if(i===3)parts=piece(1,path('65,326 421,95 452,95 94,348 65,348','#242a2d')+path('184,327 540,96 558,96 205,349 184,349','#53565b'))+piece(2,repeat(10,j=>paint(65+37*j,321-25*j,156,10,'head')+path((65+37*j)+','+(321-25*j)+' '+(94+37*j)+','+(310-25*j)+' '+(250+37*j)+','+(310-25*j)+' '+(221+37*j)+','+(321-25*j),'#858b90')))+piece(0,repeat(5,j=>paint(213+j*74,257-j*50,6,72,'post'))+'<path d="M205 264L552 29" stroke="#343a3e" stroke-width="8" stroke-linecap="round"/>');
+if(i===4)parts=piece(1,repeat(24,j=>paint(76+j*19,82,8,251,'post')))+piece(2,paint(65,305,470,14,'head')+paint(65,330,470,13)+paint(60,68,16,277,'post')+paint(526,68,16,277,'post'))+piece(0,paint(60,65,482,17)+paint(68,100,467,9));
+return '<svg viewBox="0 0 600 410" aria-hidden="true"><defs>'+defs+'<radialGradient id="shade'+i+'"><stop stop-opacity=".26"/><stop offset="1" stop-opacity="0"/></radialGradient></defs><ellipse cx="300" cy="355" rx="277" ry="19" fill="url(#shade'+i+')"/><g transform="translate(0 5) skewY(-1)">'+parts+'</g></svg>'}
+const catalogue=[
+['Portas de enrolar','Todo o Paraná','Revenda, entrega e instalação de portas automáticas.',2,0,[['Lâminas de aço',5,'Chapa fechada para privacidade ou microperfurada para manter parte da vitrine visível.'],['Acionamento automático',6,'O motor movimenta o conjunto de lâminas. A escolha depende do tamanho e do peso da porta.'],['Guias e acabamento',7,'Os perfis laterais conduzem as lâminas durante a abertura e o fechamento.']]],
+['Portões flutuantes','Acesso sob medida','A folha desliza para o lado sem trilho no piso.',8,1,[['Painel de lâminas',37,'Veja o fechamento horizontal ainda na oficina.'],['Estrutura lateral',40,'O vão e o espaço livre ao lado orientam o projeto.'],['Acabamento',8,'O portão instalado visto da entrada.']]],
+['Coberturas metálicas','Garagens e galpões','Estruturas dimensionadas para o espaço da sua obra.',20,16,[['Treliças',32,'Estruturas em montagem para a cobertura.'],['Vigas e pilares',12,'Apoios metálicos durante a obra.'],['Arremates',23,'Detalhe do encontro entre cobertura e fachada.']]],
+['Escadas metálicas','Residenciais e industriais','Escadas retas, em caracol e com patamar.',13,19,[['Lance de escada',18,'O espaço disponível e a altura entre pisos definem o formato.'],['Corrimão',19,'Exemplo de corrimão em área externa.'],['Acesso externo',14,'Estrutura fixa para acesso entre níveis.']]],
+['Grades de proteção','Serralheria sob medida','Grades para janelas, fachadas e acessos.',17,25,[['Barras verticais',28,'Barras alinhadas na oficina.'],['Painéis',31,'Módulos preparados antes da instalação.'],['Desenho ornamental',27,'Outra opção de acabamento para a fachada.']]]
+];
+let active=0;
+function photo(n,label,copy){$('spin').hidden=true;$('visual').hidden=false;$('focusImg').src=pics[n][0];$('focusImg').alt=pics[n][1];$('detailTitle').textContent=label;$('detailCopy').textContent=copy;$('detail').showModal()}
+const slides=catalogue.map((p,i)=>{let s=document.createElement('div');s.className='slide';s.innerHTML=metal(i);$('track').append(s);let dot=document.createElement('button');dot.ariaLabel=p[0];dot.onclick=()=>show(i);$('dots').append(dot);return s});
+function show(i){active=(i+5)%5;let [name,area,info,img,key,parts]=catalogue[active];$('product').textContent=name;$('description').textContent=info;$('region').textContent=area;$('count').textContent='0'+(active+1)+' / 05';$('rotate').hidden=active>1;$('separate').textContent='Separar peças';$('separate').setAttribute('aria-pressed','false');$('track').classList.remove('explode');
+slides.forEach((s,j)=>{let pos=(j-active+7)%5-2;s.style.setProperty('--pos',pos);s.className='slide '+(pos===0?'current':Math.abs(pos)>1?'far':'');$('dots').children[j].setAttribute('aria-current',pos===0?'true':'false')});
+$('parts').replaceChildren();parts.forEach(([label,n,copy])=>{const item=document.createElement('button');item.className='part';item.innerHTML='<img src="'+pics[n][0]+'" alt=""><span>'+label+'</span><b>+</b>';item.onclick=()=>photo(n,label,copy);$('parts').append(item)});$('project').onclick=()=>photo(img,name,pics[img][1]);if($('tpProduct').selectedIndex!==key){$('tpProduct').selectedIndex=key;$('tpProduct').dispatchEvent(new Event('change'))}}
+$('back').onclick=()=>show(active-1);$('next').onclick=()=>show(active+1);
+let startX;$('track').onpointerdown=e=>{startX=e.clientX;$('track').setPointerCapture(e.pointerId)};$('track').onpointerup=e=>{let dx=e.clientX-startX;if(Math.abs(dx)>25)show(active-Math.sign(dx));else{let rect=$('track').getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width;if(x<.19||x>.81)show(active+(x<.19?-1:1));else $('separate').click()}};
+$('separate').onclick=()=>{const exploded=$('track').classList.toggle('explode');$('separate').textContent=exploded?'Juntar peças':'Separar peças';$('separate').setAttribute('aria-pressed',String(exploded))};
+$('close').onclick=()=>$('detail').close();$('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
+$('menu').onclick=()=>$('menu').setAttribute('aria-expanded',String($('nav').classList.toggle('on')));$('nav').onclick=()=>{$('nav').classList.remove('on');$('menu').setAttribute('aria-expanded','false')};
+const projectIds=[4,8,13,20,17,11,2,...pics.map((_,n)=>n).filter(n=>n>4&&n<50&&n!==10)].filter((n,j,a)=>a.findIndex(k=>pics[k][0]===pics[n][0])===j);
+function loadGallery(kind,items,button){let index=0;function more(){const end=Math.min(index+(index?9:kind==='photos'?6:3),items.length);for(;index<end;index++){let value=items[index],isPic=kind==='photos',tile=document.createElement(isPic?'button':'figure');tile.className='tile';if(isPic){let [url,alt]=pics[value];tile.innerHTML='<span><img loading="lazy" src="'+url+'" alt=""></span><b></b>';tile.querySelector('b').textContent=alt;tile.onclick=()=>photo(value,'Obras da Tolepar',alt)}else{let [src,poster,label,caption]=value;let video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='none';video.src=src;if(poster)video.poster=poster;if(caption){let tr=document.createElement('track');tr.kind='captions';tr.srclang='pt-BR';tr.src=caption;video.append(tr)}let cap=document.createElement('figcaption');cap.textContent=label;video.setAttribute('aria-label',label);video.onplay=()=>document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause()});tile.append(video,cap)}$(kind).append(tile)}$(button).hidden=index>=items.length}$(button).onclick=more;more()}
+loadGallery('photos',projectIds,'morePics');loadGallery('films',films,'moreFilms');
+
+const el=id=>document.getElementById('tp'+id), c=el('3d'),ctx=c.getContext('2d'),prod=el('Product'),color=$('finish'),zoom=el('Zoom');
 let a=-.39,b=.19,open=0,target=0,drag=null,frame;
 function draw(){
-const gate=prod.selectedIndex,faces=[],paint=[[69,78,86],[234,234,228],[37,40,44],[102,68,52]][color.selectedIndex],steel=[79,86,91],dark=[33,37,40];
+const gate=active===1,faces=[],paint=[[69,78,86],[234,234,228],[37,40,44],[102,68,52]][color.selectedIndex],steel=[79,86,91],dark=[33,37,40];
 function point(x,y,z){let X=x*Math.cos(a)+z*Math.sin(a),Z=z*Math.cos(a)-x*Math.sin(a),Y=y*Math.cos(b)-Z*Math.sin(b),D=Z*Math.cos(b)+y*Math.sin(b),s=zoom.value*(gate?.93:1.12)*12/(12-D);return [525+X*s,340-Y*s,D]}
 function box(x,y,z,w,h,d,col){
 let v=Array.from({length:8},(_,i)=>point(x+(i&1?w:-w)/2,y+(i&2?h:-h)/2,z+(i&4?d:-d)/2));
@@ -219,758 +481,26 @@ else{let x=-shift;for(let j=0;j<25;j++)box(x-1.8+j*.15,0,.19,.139,2.63,.095,pain
 ctx.clearRect(0,0,1050,680);ctx.fillStyle='#18263125';ctx.beginPath();ctx.ellipse(525,537,365,27,0,0,Math.PI*2);ctx.fill();
 faces.sort((p,q)=>p[0]-q[0]);for(let [,pts,fill] of faces){ctx.beginPath();for(let p of pts)ctx.lineTo(p[0],p[1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle='#14232f44';ctx.lineWidth=.85;ctx.stroke()}}
 function reset(){cancelAnimationFrame(frame);a=-.39;b=.19;zoom.value=100;target=open=0;el('Open').textContent='Abrir';draw()}
-el('Reset').onclick=prod.onchange=reset;zoom.oninput=color.onchange=draw;
+el('Reset').onclick=reset;zoom.oninput=color.onchange=draw;
 el('Left').onclick=()=>{a-=.4;draw()};el('Right').onclick=()=>{a+=.4;draw()};
 c.onpointerdown=e=>{drag=[e.clientX,e.clientY,a,b];c.setPointerCapture(e.pointerId)};
 c.onpointermove=e=>{if(drag){a=drag[2]+(e.clientX-drag[0])*.014;b=Math.min(.65,Math.max(-.45,drag[3]+(e.clientY-drag[1])*.007));draw()}};
 c.onlostpointercapture=()=>drag=null;
 el('Open').onclick=()=>{target=1-target;el('Open').textContent=target?'Fechar':'Abrir';cancelAnimationFrame(frame);let start=performance.now(),from=open;function tick(now){let t=Math.min(1,(now-start)/1400);open=from+(target-from)*(.5-.5*Math.cos(Math.PI*t));draw();if(t<1)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)};
-const stage=el('3d').closest('.stage'),preview=el('Photo'),sizePair=el('W').closest('.pair'),shade=el('ColorBox'),info=el('Details');
+
+const sizePair=el('W').closest('.pair'),shade=el('ColorBox'),info=el('Details');
 function productChanged(){
 const p=prod.value,model=prod.selectedIndex<2,local=prod.selectedIndex>=6&&prod.selectedIndex<=13;
-el('W').disabled=el('H').disabled=!model;stage.hidden=!model;preview.hidden=model;shade.hidden=!model;sizePair.hidden=!model;
-el('Area').textContent=prod.selectedIndex===0?'Revenda, entrega e instalação em todo o Paraná. As cores são ilustrativas.':local?'Fabricação em Toledo e região. Informe a cidade e descreva seu pedido.':'Informe sua cidade para consultar o atendimento. '+(model?'As cores são ilustrativas.':'');
+el('W').disabled=el('H').disabled=!model;shade.hidden=!model;sizePair.hidden=!model;
+el('Area').textContent=prod.selectedIndex===0?'Revenda, entrega e instalação em todo o Paraná. Informe a cidade e as medidas do vão.':local?'Fabricação em Toledo e região. Informe a cidade e descreva seu pedido.':'Informe sua cidade para consultar o atendimento. '+(model?'As cores são ilustrativas.':'');
 info.placeholder=model?'Ex. Quero incluir a instalação.':p.startsWith('Escada')?'Altura entre os pisos, espaço disponível e local de uso.':p.startsWith('Motor')?'Tipo e tamanho do portão. Informe a marca se souber.':local?'Medidas aproximadas, quantidade e local de uso.':/garagem|galpão|Estrutura|Cobertura/.test(p)?'Largura, comprimento e altura aproximados da obra.':'Descreva o serviço, as medidas e a quantidade.';
-if(!model){
-const photo=p.startsWith('Escada')?['projetos/escada-metalica','Escada metálica']:local?['acervo-tolepar/perfis-de-chapa-dobrada','Perfis de chapa dobrada']:p.startsWith('Grade')?['projetos/grade-protecao','Grade de proteção']:/Corrimão|Guarda-corpo/.test(p)?['projetos/corrimao','Corrimão']:/Portão|Motor/.test(p)?['projetos/portao-residencial','Portão residencial']:/garagem|Cobertura/.test(p)?['portfolio-ampliado/cobertura-compacta','Cobertura metálica']:['acervo-tolepar/estrutura-galpao','Estrutura de galpão'];
-el('Sample').alt=photo[1];el('Sample').src='images/'+photo[0]+'.webp';el('Caption').textContent='Obra da Tolepar · '+photo[1]
-}else reset()
 }
 const notes=new Map();let prev=prod.value;prod.onchange=()=>{notes.set(prev,info.value);prev=prod.value;info.value=notes.get(prev)||'';productChanged()};productChanged();
-el('Quote').onsubmit=()=>{const model=prod.selectedIndex<2;el('Msg').value=['Olá! Vim pelo site da Tolepar e gostaria de um orçamento.','Produto ou serviço: '+prod.value,el('City').value&&'Cidade: '+el('City').value,model&&'Cor de referência: '+color.value,model&&el('W').value&&'Largura: '+el('W').value+' m',model&&el('H').value&&'Altura: '+el('H').value+' m',info.value.trim()&&'Detalhes: '+info.value.trim()].filter(Boolean).join('\n')};
+el('Quote').onsubmit=()=>{const model=prod.selectedIndex<2;el('Msg').value=['Olá! Vim pelo site da Tolepar e gostaria de um orçamento.','Produto ou serviço: '+prod.value,el('City').value&&'Cidade: '+el('City').value,model&&'Cor de referência: '+el('Color').value,model&&el('W').value&&'Largura: '+el('W').value+' m',model&&el('H').value&&'Altura: '+el('H').value+' m',info.value.trim()&&'Detalhes: '+info.value.trim()].filter(Boolean).join('\n')};
+
+$('rotate').onclick=()=>{$('visual').hidden=true;$('spin').hidden=false;$('detailTitle').textContent=catalogue[active][0];$('finish').selectedIndex=el('Color').selectedIndex;reset();$('detail').showModal()};
+$('finish').onchange=()=>{if(active===prod.selectedIndex)el('Color').selectedIndex=$('finish').selectedIndex;draw()};
+show(0);
+if(location.hash==="#servicos-em-video")$("videos").scrollIntoView();if(location.hash==="#projetos-realizados")$("portfolio").scrollIntoView();
 })();
-</script>
-
-        <style>   .servicos-video{padding:2.5rem 1rem;background:#111;color:#fff;text-align:center}   .servicos-video h2{font-size:clamp(1.4rem,3.5vw,2.2rem);margin:0 0 .4rem}   .servicos-video p{margin:0 0 1.5rem;opacity:.85}   .servicos-video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1200px;margin:0 auto}   .servicos-video figure{margin:0;background:#1c1c1c;border-radius:12px;overflow:hidden}   .servicos-video video{width:100%;aspect-ratio:16/9;display:block;background:#000}   .servicos-video figcaption{padding:.8rem;font-weight:700}   .servicos-video .btn-whats{display:inline-block;margin-top:1.5rem;background:#25d366;color:#fff;font-weight:700;padding:.9rem 1.6rem;border-radius:999px;text-decoration:none;font-size:1.05rem}   @media(max-width:820px){.servicos-video-grid{grid-template-columns:1fr}} </style> <section id="servicos-em-video" class="servicos-video">   <h2>Veja nossos serviços em vídeo</h2>   <p>Porta de enrolar, calhas e portão flutuante feitos pela Tolepar em Toledo e região.</p>   <div class="servicos-video-grid">     <figure><video controls preload="metadata" playsinline src="videos/porta-enrolar.mp4"></video><figcaption>Porta de Enrolar Automática</figcaption></figure>     <figure><video controls preload="metadata" playsinline src="videos/calhas.mp4"></video><figcaption>Calhas e Rufos</figcaption></figure>     <figure><video controls preload="metadata" playsinline src="videos/portao-flutuante.mp4"></video><figcaption>Portão Flutuante</figcaption></figure>   </div>   <a class="btn-whats" href="https://wa.me/5545999927688?text=Ol%C3%A1!%20Vim%20do%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Pedir orçamento no WhatsApp (45) 99992-7688</a> </section> <section id="portas-de-enrolar" class="section produto-destaque" aria-labelledby="titulo-portas">
-          <h3 id="titulo-portas">Portas de enrolar automáticas</h3>
-          <p>Portas comerciais, residenciais e industriais sob medida, com opção de compra com ou sem instalação.</p>
-          <p>Renove a fachada do seu comércio com portas de chapa fechada ou microperfurada.</p>
-          <article class="service-card porta-pronta">
-            <img src="images/produtos-tolepar/porta-de-enrolar-pronta.webp" alt="Porta de enrolar escura de chapa fechada instalada em uma fachada clara" width="900" height="1200" loading="lazy" decoding="async" />
-            <h4>Porta de enrolar de chapa fechada</h4>
-            <p>Projeto da Tolepar com lâminas fechadas e acabamento escuro. A chapa fechada dá mais privacidade ao imóvel. Portas fornecidas sob medida.</p>
-          </article>
-        <p><a href="#video-avatar-portas">Assista ao vídeo de apresentação das portas de enrolar</a></p>
-<div class="acervo-lista"><h3>Portas instaladas e em funcionamento</h3>
-<figure class="acervo-item">
-          <a href="images/acervo-tolepar/portas-instaladas.webp" aria-label="Abrir foto: Portas de enrolar instaladas lado a lado"><img src="images/acervo-tolepar/portas-instaladas.webp" alt="Portas de enrolar instaladas lado a lado" width="960" height="1280" loading="lazy" decoding="async"></a>
-          <figcaption><strong>Portas de enrolar instaladas lado a lado</strong><p>O acabamento escuro acompanha as linhas da fachada. Cada porta pode ser dimensionada conforme o vão e a rotina de acesso.</p></figcaption>
-        </figure>
-<figure class="acervo-item">
-          <video controls playsinline preload="none" width="540" height="960" poster="images/acervo-tolepar/porta-garagem.webp" aria-label="Porta automática de garagem em funcionamento">
-            <source src="images/acervo-tolepar/porta-garagem.mp4" type="video/mp4">
-            <a href="images/acervo-tolepar/porta-garagem.mp4">Abrir vídeo</a>
-          </video>
-          <figcaption><strong>Porta automática de garagem em funcionamento</strong><p>O vídeo mostra a movimentação da porta de enrolar em um acesso residencial. O sistema libera o vão sem a projeção de uma folha sobre a entrada.</p></figcaption>
-        </figure>
-</div>
-        <details class="faq-item projetos-galeria videos-exportados">
-          <summary>Mais uma porta de enrolar instalada · 1 vídeo</summary>
-          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="720" height="1280" data-poster="images/videos-facebook/507993891721643.webp" aria-label="Porta de enrolar instalada">
-              <source src="images/videos-facebook/507993891721643.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Porta de enrolar instalada</strong><p>Apresentação de uma porta automática em um acesso de uso frequente.</p><a href="images/videos-facebook/507993891721643.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>
-        </details>
-          <h4>Materiais e componentes da porta de enrolar</h4>
-          <div class="service-grid">
-            <article class="service-card">
-              <img src="images/produtos-tolepar/laminas.webp" alt="Lâminas fechadas e microperfuradas na oficina" loading="lazy" decoding="async" />
-              <h4>Lâminas fechadas e microperfuradas</h4>
-              <p>Escolha chapa fechada para maior privacidade ou chapa microperfurada para manter parte da vitrine visível. Portas fornecidas sob medida.</p>
-            </article>
-            <article class="service-card">
-              <img src="images/produtos-tolepar/acionamento.webp" alt="Conjunto de acionamento automático na oficina" loading="lazy" decoding="async" />
-              <h4>Conjunto de acionamento automático</h4>
-              <p>A abertura motorizada facilita o uso diário em comércios, garagens e galpões. Consulte a compra com ou sem instalação.</p>
-            </article>
-            <article class="service-card">
-              <img src="images/produtos-tolepar/perfis.webp" alt="Perfis e acabamentos na oficina" loading="lazy" decoding="async" />
-              <h4>Perfis e acabamentos</h4>
-              <p>Opções de acabamento metálico natural ou pintura epóxi na cor escolhida. A Tolepar orienta a escolha conforme o projeto.</p>
-            </article>
-          </div>
-          <a class="btn btn-primary" href="https://wa.me/5545999927688?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tolepar%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Solicite seu orçamento pelo WhatsApp</a>
-        </section>
-
-      <section id="videos" class="section videos">
-        <p class="kicker">Trabalhos reais da Tolepar</p>
-        <h2>Portões deslizantes flutuantes</h2>
-        <p>Veja os vídeos do portão verde e conheça as opções de fabricação sob medida.</p>
-        <figure class="acervo-item vitrine-link">
-          <a href="portoes-flutuantes.html" aria-label="Ver fotos e vídeos dos portões flutuantes"><img src="images/acervo-tolepar/portao-flutuante-foto.webp" alt="Portão flutuante verde instalado pela Tolepar" width="474" height="850" loading="lazy" decoding="async"></a>
-          <figcaption><a href="portoes-flutuantes.html">Ver fotos e vídeos dos portões flutuantes</a></figcaption>
-        </figure>
-        <a class="btn btn-primary" href="portoes-flutuantes.html">Ver portões flutuantes</a>
-        <details class="faq-item" id="videos-portao-na-inicial"><summary>Ver o portão flutuante em funcionamento</summary>
-<div class="video-wrap videos-portao">
-          <figure>
-            <video controls playsinline preload="none" width="474" height="850" poster="images/produtos-tolepar/portao-flutuante-1.webp" aria-label="Portão flutuante, vista pela entrada">
-              <source src="images/produtos-tolepar/portao-flutuante-1.mp4" type="video/mp4" />
-              <a href="images/produtos-tolepar/portao-flutuante-1.mp4">Abrir primeiro vídeo do portão</a>
-            </video>
-            <figcaption>Vista pela entrada. O vídeo mostra o deslocamento do portão verde fabricado pela Tolepar.</figcaption>
-          </figure>
-          
-        </div>
-        <p><a href="portoes-flutuantes.html#videos">Ver a demonstração lateral na página do portão</a></p></details>
-      </section>
-
-      <section id="calhas-rufos" class="section">
-        <p class="kicker">Somente em Toledo e região</p>
-        <h2>Calhas, rufos, capas e coifas</h2>
-        <p>Na oficina da Tolepar em Toledo, fabricamos calhas, rufos, capas metálicas e coifas. Também fazemos cumeeiras e arremates de água-furtada. Atendemos esses serviços somente em Toledo e região.</p>
-        <figure class="acervo-item vitrine-link">
-          <a href="calhas-e-rufos.html" aria-label="Ver fabricação e instalação de calhas e rufos"><img src="images/acervo-tolepar/perfis-de-chapa-dobrada.webp" alt="Perfis de chapa dobrada na oficina da Tolepar" width="720" height="960" loading="lazy" decoding="async"></a>
-          <figcaption><a href="calhas-e-rufos.html">Ver fabricação e instalação de calhas e rufos</a></figcaption>
-        </figure>
-        <a class="btn btn-primary" href="calhas-e-rufos.html">Ver calhas e rufos</a>
-        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5545999927688?text=Ol%C3%A1!%20Vi%20no%20site%20da%20Tolepar%20os%20servi%C3%A7os%20de%20calhas%2C%20rufos%2C%20capas%20e%20coifas%20em%20Toledo%20e%20regi%C3%A3o.%20Quero%20um%20or%C3%A7amento.%20Minha%20cidade%20%C3%A9%20">Pedir orçamento local pelo WhatsApp ↗</a>
-      </section>
-
-      <section id="sobre" class="section about">
-        <div>
-          <p class="kicker">Sobre a empresa</p>
-          <h2>Metalúrgica e funilaria com atendimento direto</h2>
-          <p>
-            Fundada em outubro de 2016, a Tolepar atende Toledo e região com soluções
-            completas em serralheria e estruturas metálicas. Trabalhamos com projeto,
-            fabricação e instalação.
-          </p>
-          <p>
-            Fazemos cada serviço com acabamento profissional e foco no resultado que o
-            cliente precisa no dia a dia da obra ou da empresa.
-          </p>
-          <figure id="avatar-tolepar" style="margin:1.25rem 0 0;max-width:32rem">
-            <img src="images/avatar-tolepar-oficina.webp" alt="Ilustração do avatar da Tolepar, de uniforme preto e amarelo na oficina" width="1200" height="676" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px">
-            <figcaption><strong>Conheça o avatar da Tolepar</strong><p>Nosso personagem apresenta os serviços e os bastidores da metalúrgica.</p></figcaption>
-          </figure>
-        </div>
-        <div class="about-stats">
-          <article>
-            <strong>2016</strong>
-            <span>Início das atividades</span>
-          </article>
-          <article>
-            <strong>+8 anos</strong>
-            <span>Experiência em campo</span>
-          </article>
-          <article>
-            <strong>Toledo-PR</strong>
-            <span>Atendimento local</span>
-          </article>
-        </div>
-      </section>
-
-      <section id="servicos" class="section">
-        <p class="kicker">Especialidades</p>
-        <h2>Serviços de serralheria e metalúrgica em Toledo-PR</h2>
-        <p>
-          Atendimento local em Toledo-PR para projetos residenciais, comerciais e
-          industriais com fabricação própria e instalação técnica.
-        </p>
-        <div class="service-grid">
-          <article class="service-card">
-            <h3>Portas de enrolar automáticas</h3>
-            <p>Chapa fechada ou microperfurada, acabamento natural ou pintura epóxi. Venda com ou sem instalação.</p>
-          </article>
-          <article class="service-card">
-            <h3>Portões deslizantes flutuantes</h3>
-            <p>Fabricação sob medida com abertura lateral e passagem livre de trilho no piso.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="portfolio" class="section">
-        <p class="kicker">Portfólio</p>
-        <h2>Trabalhos por categoria</h2>
-        <p class="section-intro">
-          Trabalhos reais da Tolepar
-        </p>
-
-        <p><a href="#portas-de-enrolar">Ver a galeria de portas de enrolar</a></p>
-
-      </section>
-
-
-
-
-      <section id="projetos-realizados" class="section">
-        <p class="kicker">Portfólio complementar</p>
-        <h2>Nossos Serviços e Projetos Realizados</h2>
-        <p>Conheça trabalhos da Tolepar em serralheria e fabricação metálica sob medida para residências, comércios e indústrias em Toledo e região, no oeste do Paraná.</p>
-        <h3>Estruturas metálicas e coberturas industriais</h3>
-        <div class="service-grid">
-          <article class="service-card">
-            <img src="images/acervo-tolepar/estrutura-galpao.webp" alt="Vista ampla das treliças metálicas de um galpão" width="960" height="720" loading="lazy" decoding="async" />
-            <h4>Treliças metálicas para galpão</h4>
-            <p>Vista do conjunto de treliças instalado entre as duas laterais do galpão, antes da colocação das telhas.</p>
-          </article>
-          <article class="service-card">
-            <img src="images/acervo-tolepar/estrutura-perspectiva-pilares.webp" alt="Vigas metálicas alinhadas sobre pilares em obra industrial" width="536" height="960" loading="lazy" decoding="async" />
-            <h4>Estrutura para cobertura industrial</h4>
-            <p>Montagem de vigas metálicas sobre pilares para receber a cobertura da edificação.</p>
-          </article>
-        </div>
-        <h3>Coberturas residenciais e de garagem</h3>
-        <p>Fabricamos coberturas metálicas sob medida para garagens, áreas de passagem e outros espaços residenciais.</p>
-        <h3>Escadas industriais instaladas</h3>
-        <div class="service-grid">
-          <article class="service-card">
-            <img src="images/acervo-tolepar/escada-industrial-amarela.webp" alt="Escada industrial amarela com corrimãos e plataforma" width="787" height="1400" loading="lazy" decoding="async" />
-            <h4>Escada industrial amarela</h4>
-            <p>Escada metálica instalada com corrimãos ao longo do acesso à plataforma.</p>
-          </article>
-          <article class="service-card">
-            <img src="images/acervo-tolepar/escada-acesso-externo.webp" alt="Escada metálica fixa para acesso externo" width="787" height="1400" loading="lazy" decoding="async" />
-            <h4>Escada metálica para acesso externo</h4>
-            <p>Escada fixa para circulação entre os níveis da estrutura.</p>
-          </article>
-        </div>
-        <h3>Portões industriais, residenciais e grades</h3>
-        <div class="service-grid">
-          <article class="service-card">
-            <img src="images/projetos/portao-galpao.webp" alt="Fechamento metálico para acesso a galpão" width="528" height="960" loading="lazy" decoding="async" />
-            <h4>Fechamento metálico para acesso a galpão</h4>
-            <p>O fechamento acompanha o revestimento da edificação. O tipo de abertura é definido conforme o vão, a circulação e a rotina de acesso.</p>
-          </article>
-          <article class="service-card">
-            <img src="images/projetos/portao-residencial.webp" alt="Portão residencial e grade de fachada" width="960" height="540" loading="lazy" decoding="async" />
-            <h4>Portão residencial e grade de fachada</h4>
-            <p>Barras verticais e desenho coordenado para organizar o fechamento da frente do imóvel. Configuração e acabamento são definidos sob medida.</p>
-          </article>
-          <article class="service-card">
-            <img src="images/projetos/grade-protecao.webp" alt="Grade de proteção para janela" width="540" height="960" loading="lazy" decoding="async" />
-            <h4>Grade de proteção para janela</h4>
-            <p>Grade metálica adaptada ao vão da janela, com desenho que mantém a passagem de luz. O acabamento pode ser definido para combinar com a fachada.</p>
-          </article>
-        </div>
-        <h3>Escadas, corrimãos e guarda-corpos</h3>
-        <div class="service-grid">
-          <article class="service-card">
-            <img src="images/projetos/escada-metalica.webp" alt="Escada metálica interna" width="1032" height="774" loading="lazy" decoding="async" />
-            <h4>Escada metálica interna</h4>
-            <p>Estrutura de escada com patamar intermediário para aproveitar o espaço interno. A configuração é definida de acordo com os níveis e a circulação da obra.</p>
-          </article>
-          <article class="service-card">
-            <img src="images/projetos/corrimao.webp" alt="Corrimão metálico em área externa" width="825" height="1100" loading="lazy" decoding="async" />
-            <h4>Corrimão metálico em área externa</h4>
-            <p>Corrimão instalado ao longo de uma passagem, com apoio contínuo e fechamento metálico lateral. O conjunto é adaptado ao percurso.</p>
-          </article>
-        </div>
-        <h3 id="videos-facebook-tolepar">Vídeos do acervo da Tolepar</h3>
-        <details class="faq-item projetos-galeria videos-exportados">
-          <summary>Escadas metálicas, corrimãos e guarda-corpos · 8 vídeos</summary>
-          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="480" height="864" data-poster="images/videos-facebook/1158475815118910.webp" aria-label="Escada metálica interna com patamar">
-              <source src="images/videos-facebook/1158475815118910.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Escada metálica interna com patamar</strong><p>Veja a estrutura da escada e a transição entre os níveis do ambiente.</p><a href="images/videos-facebook/1158475815118910.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="480" height="864" data-poster="images/videos-facebook/1451011079176888.webp" aria-label="Escada metálica de uso industrial">
-              <source src="images/videos-facebook/1451011079176888.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Escada metálica de uso industrial</strong><p>Registro da estrutura e dos apoios no acesso a um nível superior.</p><a href="images/videos-facebook/1451011079176888.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="480" height="864" data-poster="images/videos-facebook/1430763964460392.webp" aria-label="Escada metálica e guarda-corpo">
-              <source src="images/videos-facebook/1430763964460392.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Escada metálica e guarda-corpo</strong><p>Veja a escada instalada, os degraus e os elementos de proteção ao longo do percurso.</p><a href="images/videos-facebook/1430763964460392.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="480" height="864" data-poster="images/videos-facebook/1323401725013061.webp" aria-label="Escada residencial de estrutura metálica">
-              <source src="images/videos-facebook/1323401725013061.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Escada residencial de estrutura metálica</strong><p>A tomada mostra a escada instalada no interior da residência.</p><a href="images/videos-facebook/1323401725013061.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="480" height="864" data-poster="images/videos-facebook/923792885620991.webp" aria-label="Guarda-corpo no encontro da escada">
-              <source src="images/videos-facebook/923792885620991.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Guarda-corpo no encontro da escada</strong><p>O vídeo mostra os elementos metálicos ao longo do acesso e do patamar.</p><a href="images/videos-facebook/923792885620991.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="712" height="1276" data-poster="images/videos-facebook/538896462474873.webp" aria-label="Escada caracol">
-              <source src="images/videos-facebook/538896462474873.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Escada caracol</strong><p>Veja a estrutura em espiral em um trabalho publicado pela Tolepar.</p><a href="images/videos-facebook/538896462474873.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="712" height="1276" data-poster="images/videos-facebook/563222253356124.webp" aria-label="Corrimão e guarda-corpo com pintura epóxi">
-              <source src="images/videos-facebook/563222253356124.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Corrimão e guarda-corpo com pintura epóxi</strong><p>Registro do acabamento de um conjunto instalado em área de circulação.</p><a href="images/videos-facebook/563222253356124.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="720" height="1280" data-poster="images/videos-facebook/965854417532621.webp" aria-label="Corrimão e proteção na escada">
-              <source src="images/videos-facebook/965854417532621.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Corrimão e proteção na escada</strong><p>Veja como as peças metálicas acompanham a mudança de direção do acesso.</p><a href="images/videos-facebook/965854417532621.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>
-        </details>
-        <details class="faq-item projetos-galeria videos-exportados">
-          <summary>Portões e grades de proteção · 11 vídeos</summary>
-          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="480" height="864" data-poster="images/videos-facebook/712062300956421.webp" aria-label="Grade metálica de barras verticais">
-              <source src="images/videos-facebook/712062300956421.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Grade metálica de barras verticais</strong><p>O registro aproxima o desenho das barras e a instalação do fechamento.</p><a href="images/videos-facebook/712062300956421.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="358" height="640" data-poster="images/videos-facebook/979105463806369.webp" aria-label="Fechamento metálico de acesso">
-              <source src="images/videos-facebook/979105463806369.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Fechamento metálico de acesso</strong><p>Veja o movimento das folhas de um portão metálico.</p><a href="images/videos-facebook/979105463806369.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="480" height="864" data-poster="images/videos-facebook/1078280813278960.webp" aria-label="Proteção metálica em área de lazer">
-              <source src="images/videos-facebook/1078280813278960.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Proteção metálica em área de lazer</strong><p>A grade organiza a circulação junto à piscina e delimita a área de passagem.</p><a href="images/videos-facebook/1078280813278960.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="480" height="864" data-poster="images/videos-facebook/779697080713967.webp" aria-label="Fechamento de lâminas horizontais">
-              <source src="images/videos-facebook/779697080713967.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Fechamento de lâminas horizontais</strong><p>O vídeo mostra o perfil das lâminas e o acabamento do fechamento.</p><a href="images/videos-facebook/779697080713967.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="480" height="864" data-poster="images/videos-facebook/1038296950571247.webp" aria-label="Portão de grade instalado">
-              <source src="images/videos-facebook/1038296950571247.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Portão de grade instalado</strong><p>Veja o conjunto de barras metálicas e o fechamento do vão.</p><a href="images/videos-facebook/1038296950571247.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="720" height="1280" data-poster="images/videos-facebook/237735439335115.webp" aria-label="Fechamento metálico junto à fachada">
-              <source src="images/videos-facebook/237735439335115.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Fechamento metálico junto à fachada</strong><p>Registro do conjunto instalado e do espaço de passagem.</p><a href="images/videos-facebook/237735439335115.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="480" height="864" data-poster="images/videos-facebook/2941434175996321.webp" aria-label="Portão basculante em funcionamento">
-              <source src="images/videos-facebook/2941434175996321.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Portão basculante em funcionamento</strong><p>A tomada mostra a folha se levantando e liberando o acesso.</p><a href="images/videos-facebook/2941434175996321.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="480" height="864" data-poster="images/videos-facebook/981454093715795.webp" aria-label="Portão e grade de fachada">
-              <source src="images/videos-facebook/981454093715795.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Portão e grade de fachada</strong><p>Fechamento residencial com barras verticais e acabamento escuro.</p><a href="images/videos-facebook/981454093715795.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="480" height="864" data-poster="images/videos-facebook/848437817200184.webp" aria-label="Portão metálico de duas folhas">
-              <source src="images/videos-facebook/848437817200184.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Portão metálico de duas folhas</strong><p>Registro das chapas e dos acabamentos de um fechamento sob medida.</p><a href="images/videos-facebook/848437817200184.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="356" height="640" data-poster="images/videos-facebook/311508411932179.webp" aria-label="Portão metálico visto pela lateral">
-              <source src="images/videos-facebook/311508411932179.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Portão metálico visto pela lateral</strong><p>O vídeo acompanha a estrutura e o espaço de passagem pelo lado interno.</p><a href="images/videos-facebook/311508411932179.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="356" height="640" data-poster="images/videos-facebook/1795361250925907.webp" aria-label="Grade de proteção em área externa">
-              <source src="images/videos-facebook/1795361250925907.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Grade de proteção em área externa</strong><p>Registro do fechamento metálico junto à circulação de uma área de lazer.</p><a href="images/videos-facebook/1795361250925907.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>
-        </details>
-        <details class="faq-item projetos-galeria videos-exportados">
-          <summary>Estruturas metálicas e serviços de oficina · 9 vídeos</summary>
-          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="360" height="640" data-poster="images/videos-facebook/933376178066166.webp" aria-label="Perfis preparados na oficina">
-              <source src="images/videos-facebook/933376178066166.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Perfis preparados na oficina</strong><p>O vídeo mostra componentes metálicos alinhados antes da montagem.</p><a href="images/videos-facebook/933376178066166.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="720" height="1280" data-poster="images/videos-facebook/965873155259569.webp" aria-label="Conjuntos metálicos em fabricação">
-              <source src="images/videos-facebook/965873155259569.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Conjuntos metálicos em fabricação</strong><p>Veja peças preparadas na oficina para a próxima etapa do serviço.</p><a href="images/videos-facebook/965873155259569.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="716" height="1274" data-poster="images/videos-facebook/955271302777537.webp" aria-label="Serralheria na oficina da Tolepar">
-              <source src="images/videos-facebook/955271302777537.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Serralheria na oficina da Tolepar</strong><p>Registro da preparação de componentes metálicos sob medida.</p><a href="images/videos-facebook/955271302777537.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="720" height="1280" data-poster="images/videos-facebook/1375704596422787.webp" aria-label="Visita a uma área de obra">
-              <source src="images/videos-facebook/1375704596422787.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Visita a uma área de obra</strong><p>Vista real do local de trabalho no acervo da empresa.</p><a href="images/videos-facebook/1375704596422787.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="480" height="864" data-poster="images/videos-facebook/1539412656813796.webp" aria-label="Trabalho com perfis metálicos">
-              <source src="images/videos-facebook/1539412656813796.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Trabalho com perfis metálicos</strong><p>Veja as peças e etapas de preparação na oficina.</p><a href="images/videos-facebook/1539412656813796.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="712" height="1276" data-poster="images/videos-facebook/1224536921977870.webp" aria-label="Projeto comercial do acervo">
-              <source src="images/videos-facebook/1224536921977870.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Projeto comercial do acervo</strong><p>Registro de um trabalho comercial publicado pela Tolepar.</p><a href="images/videos-facebook/1224536921977870.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="512" height="640" data-poster="images/videos-facebook/580850463194595.webp" aria-label="Fabricação e montagem de estruturas">
-              <source src="images/videos-facebook/580850463194595.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Fabricação e montagem de estruturas</strong><p>Registro da preparação das peças e da montagem na oficina.</p><a href="images/videos-facebook/580850463194595.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="720" height="1280" data-poster="images/videos-facebook/3126681954083670.webp" aria-label="Preparação de uma estrutura em bancada">
-              <source src="images/videos-facebook/3126681954083670.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Preparação de uma estrutura em bancada</strong><p>As peças são alinhadas na bancada antes das etapas seguintes de fabricação.</p><a href="images/videos-facebook/3126681954083670.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>          <figure class="acervo-item">
-            <video controls playsinline muted preload="none" width="352" height="640" data-poster="images/videos-facebook/348793366456796.webp" aria-label="Soldagem de estrutura metálica">
-              <source src="images/videos-facebook/348793366456796.mp4" type="video/mp4">
-            </video>
-            <figcaption><strong>Soldagem de estrutura metálica</strong><p>Veja a preparação da união das peças durante a fabricação na oficina.</p><a href="images/videos-facebook/348793366456796.mp4">Abrir o arquivo de vídeo</a></figcaption>
-          </figure>
-        </details>
-        <p><a href="calhas-e-rufos.html#videos-calhas">Ver os vídeos de calhas, rufos e coberturas</a></p>
-        <h3>Calhas, rufos, cumeeiras e demais serviços de serralheria</h3>
-        <p>Consulte a Tolepar para definir peças metálicas sob medida para o escoamento da água, a proteção dos encontros do telhado e o acabamento da cobertura.</p>
-
-        <div class="service-grid" id="servicos-toledo">
-          <article class="service-card">
-            <h3>Coberturas metálicas e de garagem</h3>
-            <p>Fabricamos e instalamos coberturas de pequeno e grande porte. Atendemos garagens e áreas residenciais, além de comércios, galpões e indústrias em Toledo e região, no Paraná.</p>
-          </article>
-          <article class="service-card">
-            <h3>Corrimãos, guarda-corpos e escadas metálicas</h3>
-            <p>Fazemos corrimãos e guarda-corpos sob medida, escadas industriais, escadas para residências e escadas caracol. O projeto considera o espaço disponível, o acesso entre pavimentos e o acabamento desejado.</p>
-          </article>
-          <article class="service-card">
-            <h3>Fabricação de calhas, rufos, capas e coifas</h3>
-            <p>Fabricamos calhas, rufos, capas metálicas, coifas e cumeeiras sob medida para obras residenciais, comerciais e industriais. Também fazemos a instalação de calhas e rufos em Toledo e região.</p>
-            <a href="calhas-e-rufos.html">Conhecer os serviços de calhas e rufos</a>
-          </article>
-        </div>
-        <h3>Mais projetos do acervo da Tolepar</h3>
-        <p>Abra as galerias para ver outros trabalhos de serralheria, fabricação e instalação em Toledo e região, no Paraná.</p>
-        <details class="faq-item projetos-galeria">
-          <summary>Estruturas metálicas, coberturas e instalação · 4 fotos</summary>
-          <div class="service-grid">
-          <article class="service-card">
-            <a href="images/portfolio-ampliado/cobertura-compacta.webp" aria-label="Ampliar: Cobertura metálica compacta"><img src="images/portfolio-ampliado/cobertura-compacta.webp" alt="Cobertura metálica compacta" width="562" height="1000" loading="lazy" decoding="async"></a>
-            <h4>Cobertura metálica compacta</h4>
-            <p>Pilares metálicos sustentam a cobertura em uma área externa de pequeno porte, aproveitando o espaço disponível.</p>
-          </article>
-          <article class="service-card">
-            <a href="images/portfolio-ampliado/galpao-lateral.webp" aria-label="Ampliar: Fechamento lateral de galpão"><img src="images/portfolio-ampliado/galpao-lateral.webp" alt="Fechamento lateral de galpão" width="562" height="1000" loading="lazy" decoding="async"></a>
-            <h4>Fechamento lateral de galpão</h4>
-            <p>O fechamento em chapa acompanha a cobertura e protege a área interna. O projeto considera a ventilação e a circulação necessárias.</p>
-          </article>
-          <article class="service-card">
-            <a href="images/portfolio-ampliado/montagem-cobertura.webp" aria-label="Ampliar: Montagem da estrutura de cobertura"><img src="images/portfolio-ampliado/montagem-cobertura.webp" alt="Montagem da estrutura de cobertura" width="750" height="1000" loading="lazy" decoding="async"></a>
-            <h4>Montagem da estrutura de cobertura</h4>
-            <p>Registro da etapa de instalação das peças metálicas no local da obra, antes da colocação das telhas.</p>
-          </article>
-          <article class="service-card">
-            <a href="images/portfolio-ampliado/arremate-cobertura.webp" aria-label="Ampliar: Arremate metálico de cobertura"><img src="images/portfolio-ampliado/arremate-cobertura.webp" alt="Arremate metálico de cobertura" width="720" height="960" loading="lazy" decoding="async"></a>
-            <h4>Arremate metálico de cobertura</h4>
-            <p>Detalhe de uma peça metálica junto ao telhado. A Tolepar fornece calhas, rufos e cumeeiras de acordo com a função e as medidas da cobertura.</p>
-          </article>
-          </div>
-        </details>
-        <details class="faq-item projetos-galeria">
-          <summary>Portões de garagem e fechamentos residenciais · 3 fotos</summary>
-          <div class="service-grid">
-          <article class="service-card">
-            <a href="images/portfolio-ampliado/portao-basculante.webp" aria-label="Ampliar: Portão basculante de garagem"><img src="images/portfolio-ampliado/portao-basculante.webp" alt="Portão basculante de garagem" width="640" height="480" loading="lazy" decoding="async"></a>
-            <h4>Portão basculante de garagem</h4>
-            <p>A folha elevada libera o vão de passagem. O desenho combina painéis fechados com barras vazadas.</p>
-          </article>
-          <article class="service-card">
-            <a href="images/portfolio-ampliado/fechamento-fachada.webp" aria-label="Ampliar: Portão basculante e fechamento de fachada"><img src="images/portfolio-ampliado/fechamento-fachada.webp" alt="Portão basculante e fechamento de fachada" width="960" height="540" loading="lazy" decoding="async"></a>
-            <h4>Portão basculante e fechamento de fachada</h4>
-            <p>O acesso de veículos e o fechamento lateral têm elementos metálicos coordenados, definidos de acordo com o espaço da fachada.</p>
-          </article>
-          <article class="service-card">
-            <a href="images/portfolio-ampliado/portao-laminas-horizontais.webp" aria-label="Ampliar: Portão residencial de lâminas horizontais"><img src="images/portfolio-ampliado/portao-laminas-horizontais.webp" alt="Portão residencial de lâminas horizontais" width="540" height="960" loading="lazy" decoding="async"></a>
-            <h4>Portão residencial de lâminas horizontais</h4>
-            <p>As lâminas compõem um fechamento de linhas horizontais para a frente do imóvel. As dimensões e o acabamento são definidos sob medida.</p>
-          </article>
-          </div>
-        </details>
-        <details class="faq-item projetos-galeria">
-          <summary>Grades, corrimãos e serralheria · 5 fotos</summary>
-          <div class="service-grid">
-          <article class="service-card">
-            <a href="images/portfolio-ampliado/grade-ornamental.webp" aria-label="Ampliar: Grade metálica ornamental"><img src="images/portfolio-ampliado/grade-ornamental.webp" alt="Grade metálica ornamental" width="1000" height="562" loading="lazy" decoding="async"></a>
-            <h4>Grade metálica ornamental</h4>
-            <p>Peça trabalhada com curvas e formas geométricas. O desenho pode acompanhar o estilo da fachada e as dimensões do vão.</p>
-          </article>
-          <article class="service-card">
-            <a href="images/portfolio-ampliado/grade-oficina.webp" aria-label="Ampliar: Grade de barras verticais em oficina"><img src="images/portfolio-ampliado/grade-oficina.webp" alt="Grade de barras verticais em oficina" width="960" height="720" loading="lazy" decoding="async"></a>
-            <h4>Grade de barras verticais em oficina</h4>
-            <p>Registro da fabricação de uma grade metálica de barras verticais. O espaçamento e o acabamento são definidos conforme a aplicação.</p>
-          </article>
-          <article class="service-card">
-            <a href="images/portfolio-ampliado/corrimao-passagem.webp" aria-label="Ampliar: Corrimão em passagem externa"><img src="images/portfolio-ampliado/corrimao-passagem.webp" alt="Corrimão em passagem externa" width="720" height="960" loading="lazy" decoding="async"></a>
-            <h4>Corrimão em passagem externa</h4>
-            <p>O conjunto acompanha o percurso junto à edificação e oferece um apoio contínuo ao longo da passagem.</p>
-          </article>
-          <article class="service-card">
-            <a href="images/portfolio-ampliado/grade-janela-fachada.webp" aria-label="Ampliar: Grade de janela com desenho geométrico"><img src="images/portfolio-ampliado/grade-janela-fachada.webp" alt="Grade de janela com desenho geométrico" width="540" height="960" loading="lazy" decoding="async"></a>
-            <h4>Grade de janela com desenho geométrico</h4>
-            <p>A estrutura se adapta à abertura da janela e mantém a passagem de luz. O desenho pode ser coordenado com outros elementos da fachada.</p>
-          </article>
-          <article class="service-card">
-            <a href="images/portfolio-ampliado/paineis-grade.webp" aria-label="Ampliar: Painéis de grade metálica em oficina"><img src="images/portfolio-ampliado/paineis-grade.webp" alt="Painéis de grade metálica em oficina" width="960" height="540" loading="lazy" decoding="async"></a>
-            <h4>Painéis de grade metálica em oficina</h4>
-            <p>Painéis com quadros metálicos e malha para fechamento sob medida. A montagem considera o tipo de acesso e a configuração do espaço.</p>
-          </article>
-          </div>
-        </details>
-        <details class="faq-item projetos-galeria">
-          <summary>Portas de enrolar automáticas · vídeo da oficina</summary>
-          <p>Veja os perfis metálicos, as lâminas e os componentes do acionamento de uma porta de enrolar automática.</p>
-          <video controls playsinline preload="none" width="576" height="230" poster="images/produtos-tolepar/laminas.webp" aria-label="Materiais e componentes de uma porta de enrolar na oficina da Tolepar">
-            <source src="images/portfolio-ampliado/materiais-porta-de-enrolar.mp4" type="video/mp4">
-            <a href="images/portfolio-ampliado/materiais-porta-de-enrolar.mp4">Abrir vídeo da oficina</a>
-          </video>
-        </details>
-<details class="faq-item projetos-galeria"><summary>Estruturas metálicas e montagem</summary><div class="acervo-lista"><h3>Trabalhos da Tolepar</h3>
-<figure class="acervo-item">
-          <a href="images/acervo-tolepar/trelicas-em-montagem.webp" aria-label="Abrir foto: Treliças metálicas em montagem"><img src="images/acervo-tolepar/trelicas-em-montagem.webp" alt="Treliças metálicas em montagem" width="720" height="960" loading="lazy" decoding="async"></a>
-          <figcaption><strong>Treliças metálicas em montagem</strong><p>O registro mostra o alinhamento da estrutura na etapa anterior ao fechamento da cobertura.</p></figcaption>
-        </figure>
-<figure class="acervo-item">
-          <a href="images/acervo-tolepar/estrutura-em-fabricacao.webp" aria-label="Abrir foto: Estrutura metálica em fabricação"><img src="images/acervo-tolepar/estrutura-em-fabricacao.webp" alt="Estrutura metálica em fabricação" width="720" height="960" loading="lazy" decoding="async"></a>
-          <figcaption><strong>Estrutura metálica em fabricação</strong><p>Os perfis são organizados conforme o desenho do projeto, antes da montagem no local.</p></figcaption>
-        </figure>
-<figure class="acervo-item">
-          <a href="images/acervo-tolepar/estrutura-galpao.webp" aria-label="Abrir foto: Estrutura de cobertura para galpão"><img src="images/acervo-tolepar/estrutura-galpao.webp" alt="Estrutura de cobertura para galpão" width="960" height="720" loading="lazy" decoding="async"></a>
-          <figcaption><strong>Estrutura de cobertura para galpão</strong><p>Pilares e treliças compõem o vão principal. O projeto considera a circulação e o uso previsto para o espaço.</p></figcaption>
-        </figure>
-</div></details><details class="faq-item projetos-galeria"><summary>Portões, grades e serralheria</summary><div class="acervo-lista"><h3>Trabalhos da Tolepar</h3>
-<figure class="acervo-item">
-          <a href="images/acervo-tolepar/grade-fachada-serralheria.webp" aria-label="Abrir foto: Portão e grade metálica de fachada"><img src="images/acervo-tolepar/grade-fachada-serralheria.webp" alt="Portão e grade metálica de fachada" width="960" height="540" loading="lazy" decoding="async"></a>
-          <figcaption><strong>Portão e grade metálica de fachada</strong><p>Barras verticais e detalhes ornamentais formam um conjunto para o fechamento frontal do imóvel.</p></figcaption>
-        </figure>
-<figure class="acervo-item">
-          <a href="images/acervo-tolepar/vao-portao-industrial.webp" aria-label="Abrir foto: Portão industrial instalado em galpão"><img src="images/acervo-tolepar/vao-portao-industrial.webp" alt="Portão industrial instalado em galpão" width="810" height="1440" loading="lazy" decoding="async"></a>
-          <figcaption><strong>Portão industrial instalado em galpão</strong><p>O fechamento é dimensionado para o vão da edificação e para a rotina de entrada e saída.</p></figcaption>
-        </figure>
-<figure class="acervo-item">
-          <video controls playsinline preload="none" width="536" height="960" poster="images/acervo-tolepar/portao-industrial.webp" aria-label="Portão industrial fechando o vão do galpão">
-            <source src="images/acervo-tolepar/portao-industrial.mp4" type="video/mp4">
-            <a href="images/acervo-tolepar/portao-industrial.mp4">Abrir vídeo</a>
-          </video>
-          <figcaption><strong>Portão industrial fechando o vão do galpão</strong><p>Veja o deslocamento lateral das folhas em um acesso industrial. Este registro mostra um portão industrial do acervo.</p></figcaption>
-        </figure>
-<figure class="acervo-item">
-          <a href="images/acervo-tolepar/painel-laminas-oficina.webp" aria-label="Abrir foto: Painel metálico de lâminas em oficina"><img src="images/acervo-tolepar/painel-laminas-oficina.webp" alt="Painel metálico de lâminas em oficina" width="540" height="960" loading="lazy" decoding="async"></a>
-          <figcaption><strong>Painel metálico de lâminas em oficina</strong><p>Peça sob medida para fechamento metálico, apresentada na etapa de fabricação.</p></figcaption>
-        </figure>
-<figure class="acervo-item">
-          <a href="images/acervo-tolepar/portao-grade-oficina.webp" aria-label="Abrir foto: Portão metálico com trecho vazado"><img src="images/acervo-tolepar/portao-grade-oficina.webp" alt="Portão metálico com trecho vazado" width="960" height="540" loading="lazy" decoding="async"></a>
-          <figcaption><strong>Portão metálico com trecho vazado</strong><p>A parte vazada preserva a visibilidade parcial, enquanto o fechamento inferior protege a área junto ao piso.</p></figcaption>
-        </figure>
-<figure class="acervo-item">
-          <a href="images/acervo-tolepar/pecas-serralheria.webp" aria-label="Abrir foto: Peças metálicas em bancada"><img src="images/acervo-tolepar/pecas-serralheria.webp" alt="Peças metálicas em bancada" width="810" height="1440" loading="lazy" decoding="async"></a>
-          <figcaption><strong>Peças metálicas em bancada</strong><p>O registro mostra componentes em preparação para um serviço de serralheria. A Tolepar avalia cada aplicação antes da execução.</p></figcaption>
-        </figure>
-<figure class="acervo-item">
-          <a href="images/acervo-tolepar/perfis-na-oficina.webp" aria-label="Abrir foto: Perfis e quadros metálicos em preparação"><img src="images/acervo-tolepar/perfis-na-oficina.webp" alt="Perfis e quadros metálicos em preparação" width="720" height="728" loading="lazy" decoding="async"></a>
-          <figcaption><strong>Perfis e quadros metálicos em preparação</strong><p>O registro mostra a disposição das peças na oficina antes da montagem. O conjunto é preparado conforme o desenho e as medidas do projeto.</p></figcaption>
-        </figure>
-</div></details><h3>Suportes para ar-condicionado e manutenção industrial</h3><p>Consulte a Tolepar sobre suportes metálicos, adequações, reparos e manutenção industrial para empresas de Toledo e região.</p>
-        <div id="acervo-empresa-adicional">
-<h3>Mais fotos e vídeos da Tolepar</h3>
-<details class="faq-item projetos-galeria"><summary>Escadas industriais e acessos metálicos</summary><div class="acervo-lista"><figure class="acervo-item"><a href="images/acervo-tolepar/escada-acesso-oficina.webp" aria-label="Abrir foto: Escada de acesso em preparação"><img src="images/acervo-tolepar/escada-acesso-oficina.webp" alt="Escada de acesso em preparação" width="787" height="1400" loading="lazy" decoding="async"></a><figcaption><strong>Escada de acesso em preparação</strong><p>A estrutura metálica tem degraus e apoios laterais para facilitar o acesso entre níveis.</p></figcaption></figure>
-<figure class="acervo-item"><a href="images/acervo-tolepar/escada-industrial-amarela.webp" aria-label="Abrir foto: Escada industrial instalada"><img src="images/acervo-tolepar/escada-industrial-amarela.webp" alt="Escada industrial instalada" width="787" height="1400" loading="lazy" decoding="async"></a><figcaption><strong>Escada industrial instalada</strong><p>O acabamento amarelo destaca o acesso e os corrimãos acompanham o percurso até a plataforma.</p></figcaption></figure>
-<figure class="acervo-item"><a href="images/acervo-tolepar/escada-acesso-externo.webp" aria-label="Abrir foto: Escada metálica em área externa"><img src="images/acervo-tolepar/escada-acesso-externo.webp" alt="Escada metálica em área externa" width="787" height="1400" loading="lazy" decoding="async"></a><figcaption><strong>Escada metálica em área externa</strong><p>Registro de uma escada fixa instalada entre níveis da estrutura.</p></figcaption></figure></div></details>
-<details class="faq-item projetos-galeria"><summary>Portões industriais e peças de serralheria</summary><div class="acervo-lista"><figure class="acervo-item"><a href="images/acervo-tolepar/pecas-em-arco.webp" aria-label="Abrir foto: Peças de serralheria curvadas"><img src="images/acervo-tolepar/pecas-em-arco.webp" alt="Peças de serralheria curvadas" width="787" height="1400" loading="lazy" decoding="async"></a><figcaption><strong>Peças de serralheria curvadas</strong><p>Componentes metálicos em preparação na oficina para um trabalho sob medida.</p></figcaption></figure>
-<figure class="acervo-item"><a href="images/acervo-tolepar/grade-em-preparacao.webp" aria-label="Abrir foto: Grade metálica em preparação"><img src="images/acervo-tolepar/grade-em-preparacao.webp" alt="Grade metálica em preparação" width="720" height="960" loading="lazy" decoding="async"></a><figcaption><strong>Grade metálica em preparação</strong><p>Quadros e barras organizados na oficina para a etapa de fabricação.</p></figcaption></figure>
-<figure class="acervo-item"><a href="images/acervo-tolepar/portao-horizontal-instalado.webp" aria-label="Abrir foto: Portão metálico de fechamento horizontal"><img src="images/acervo-tolepar/portao-horizontal-instalado.webp" alt="Portão metálico de fechamento horizontal" width="960" height="540" loading="lazy" decoding="async"></a><figcaption><strong>Portão metálico de fechamento horizontal</strong><p>Registro da instalação do fechamento metálico na fachada.</p></figcaption></figure>
-<figure class="acervo-item"><a href="images/acervo-tolepar/modulo-metalico-oficina.webp" aria-label="Abrir foto: Módulo de fechamento na oficina"><img src="images/acervo-tolepar/modulo-metalico-oficina.webp" alt="Módulo de fechamento na oficina" width="540" height="960" loading="lazy" decoding="async"></a><figcaption><strong>Módulo de fechamento na oficina</strong><p>Painel metálico em fabricação com lâminas horizontais.</p></figcaption></figure>
-<figure class="acervo-item"><a href="images/acervo-tolepar/conjunto-de-quadros.webp" aria-label="Abrir foto: Conjunto metálico com barras verticais"><img src="images/acervo-tolepar/conjunto-de-quadros.webp" alt="Conjunto metálico com barras verticais" width="720" height="960" loading="lazy" decoding="async"></a><figcaption><strong>Conjunto metálico com barras verticais</strong><p>Peças preparadas para compor um fechamento metálico sob medida.</p></figcaption></figure>
-<figure class="acervo-item"><video controls playsinline preload="none" width="536" height="960" poster="images/acervo-tolepar/detalhe-folha-industrial.webp" aria-label="Portão industrial visto de perto"><source src="images/acervo-tolepar/detalhe-folha-industrial.mp4" type="video/mp4"><a href="images/acervo-tolepar/detalhe-folha-industrial.mp4">Abrir vídeo</a></video><figcaption><strong>Portão industrial visto de perto</strong><p>Acompanhe o movimento de uma das folhas junto à lateral do vão.</p></figcaption></figure>
-<figure class="acervo-item"><video controls playsinline preload="none" width="536" height="960" poster="images/acervo-tolepar/portao-industrial-vista-interna.webp" aria-label="Vista interna do portão industrial"><source src="images/acervo-tolepar/portao-industrial-vista-interna.mp4" type="video/mp4"><a href="images/acervo-tolepar/portao-industrial-vista-interna.mp4">Abrir vídeo</a></video><figcaption><strong>Vista interna do portão industrial</strong><p>O vídeo acompanha a movimentação do fechamento pelo lado interno do galpão.</p></figcaption></figure></div></details>
-<details class="faq-item projetos-galeria"><summary>Fabricação e montagem de estruturas e coberturas</summary><div class="acervo-lista"><figure class="acervo-item"><a href="images/acervo-tolepar/conjunto-coberturas-vista-geral.webp" aria-label="Abrir foto: Vista geral de coberturas em execução"><img src="images/acervo-tolepar/conjunto-coberturas-vista-geral.webp" alt="Vista geral de coberturas em execução" width="720" height="960" loading="lazy" decoding="async"></a><figcaption><strong>Vista geral de coberturas em execução</strong><p>Os telhados aparecem em diferentes etapas da obra.</p></figcaption></figure>
-<figure class="acervo-item"><video controls playsinline preload="none" width="536" height="960" poster="images/acervo-tolepar/estrutura-perspectiva-pilares.webp" aria-label="Estrutura metálica entre pilares"><source src="images/acervo-tolepar/estrutura-perspectiva-pilares.mp4" type="video/mp4"><a href="images/acervo-tolepar/estrutura-perspectiva-pilares.mp4">Abrir vídeo</a></video><figcaption><strong>Estrutura metálica entre pilares</strong><p>A tomada acompanha as vigas e a montagem da cobertura ao longo da obra.</p></figcaption></figure>
-<figure class="acervo-item"><video controls playsinline preload="none" width="960" height="542" poster="images/acervo-tolepar/montagem-trelica-cobertura.webp" aria-label="Posicionamento de treliça na cobertura"><source src="images/acervo-tolepar/montagem-trelica-cobertura.mp4" type="video/mp4"><a href="images/acervo-tolepar/montagem-trelica-cobertura.mp4">Abrir vídeo</a></video><figcaption><strong>Posicionamento de treliça na cobertura</strong><p>O vídeo mostra o alinhamento da estrutura metálica durante a montagem.</p></figcaption></figure>
-<figure class="acervo-item"><video controls playsinline preload="none" width="536" height="960" poster="images/acervo-tolepar/montagem-vista-interna.webp" aria-label="Montagem de cobertura vista por dentro"><source src="images/acervo-tolepar/montagem-vista-interna.mp4" type="video/mp4"><a href="images/acervo-tolepar/montagem-vista-interna.mp4">Abrir vídeo</a></video><figcaption><strong>Montagem de cobertura vista por dentro</strong><p>A câmera acompanha as vigas, os pilares e os apoios da estrutura em execução.</p></figcaption></figure>
-<figure class="acervo-item"><video controls playsinline preload="none" width="536" height="960" poster="images/acervo-tolepar/cobertura-lateral-em-obra.webp" aria-label="Vista lateral da estrutura em obra"><source src="images/acervo-tolepar/cobertura-lateral-em-obra.mp4" type="video/mp4"><a href="images/acervo-tolepar/cobertura-lateral-em-obra.mp4">Abrir vídeo</a></video><figcaption><strong>Vista lateral da estrutura em obra</strong><p>Registro das ligações e da sequência de montagem da cobertura.</p></figcaption></figure>
-<figure class="acervo-item"><video controls playsinline preload="none" width="536" height="960" poster="images/acervo-tolepar/estrutura-do-lado-externo.webp" aria-label="Vigas da cobertura vistas do exterior"><source src="images/acervo-tolepar/estrutura-do-lado-externo.mp4" type="video/mp4"><a href="images/acervo-tolepar/estrutura-do-lado-externo.mp4">Abrir vídeo</a></video><figcaption><strong>Vigas da cobertura vistas do exterior</strong><p>A tomada mostra o conjunto de pilares e vigas antes do fechamento.</p></figcaption></figure>
-<figure class="acervo-item"><video controls playsinline preload="none" width="960" height="542" poster="images/acervo-tolepar/montagem-cobertura-registro-completo.webp" aria-label="Montagem de cobertura em andamento"><source src="images/acervo-tolepar/montagem-cobertura-registro-completo.mp4" type="video/mp4"><a href="images/acervo-tolepar/montagem-cobertura-registro-completo.mp4">Abrir vídeo</a></video><figcaption><strong>Montagem de cobertura em andamento</strong><p>Registro da instalação das treliças e do trabalho da equipe ao longo da montagem.</p></figcaption></figure>
-<figure class="acervo-item"><video controls playsinline preload="none" width="536" height="960" poster="images/acervo-tolepar/trelicas-e-pecas-na-obra.webp" aria-label="Preparação das treliças no canteiro"><source src="images/acervo-tolepar/trelicas-e-pecas-na-obra.mp4" type="video/mp4"><a href="images/acervo-tolepar/trelicas-e-pecas-na-obra.mp4">Abrir vídeo</a></video><figcaption><strong>Preparação das treliças no canteiro</strong><p>Visão das peças organizadas no terreno e dos primeiros elementos montados.</p></figcaption></figure>
-<figure class="acervo-item"><video controls playsinline preload="none" width="536" height="960" poster="images/acervo-tolepar/montagem-panoramica.webp" aria-label="Panorama da montagem da estrutura"><source src="images/acervo-tolepar/montagem-panoramica.mp4" type="video/mp4"><a href="images/acervo-tolepar/montagem-panoramica.mp4">Abrir vídeo</a></video><figcaption><strong>Panorama da montagem da estrutura</strong><p>Veja a sequência de treliças, os apoios e a área de trabalho.</p></figcaption></figure>
-<figure class="acervo-item"><video controls playsinline preload="none" width="536" height="960" poster="images/acervo-tolepar/montagem-de-trelica-na-lateral.webp" aria-label="Montagem de treliça na lateral da obra"><source src="images/acervo-tolepar/montagem-de-trelica-na-lateral.mp4" type="video/mp4"><a href="images/acervo-tolepar/montagem-de-trelica-na-lateral.mp4">Abrir vídeo</a></video><figcaption><strong>Montagem de treliça na lateral da obra</strong><p>Registro do posicionamento da peça junto à edificação.</p></figcaption></figure></div></details>
-</div>
-      </section>
-
-      <section class="tp" id="avaliacoes"><div class="wrap"><div><small>Avaliações de clientes</small><h2>Como foi o seu atendimento?</h2><p>Conte qual serviço contratou e como foi a experiência com a Tolepar. Para deixar uma nota e um comentário público, abra nossa ficha e toque em “Avaliar”.</p></div><div class="actions"><a target="_blank" rel="noopener" href="https://www.google.com/maps/place/Metal%C3%BArgica+Tolepar/@-24.7346392,-53.729395,17z/data=!3m1!4b1!4m6!3m5!1s0x94f3bf99a8e21305:0x1312f92cd1f07061!8m2!3d-24.7346392!4d-53.729395!16s%2Fg%2F11v08y3pv3">Avaliar no Google ↗</a><a class="ghost" target="_blank" rel="noopener" href="https://wa.me/5545999927688?text=Ol%C3%A1!%20Quero%20comentar%20sobre%20o%20servi%C3%A7o%20da%20Tolepar.">Comentar em particular ↗</a></div></div></section>
-<section class="tp"><details><summary>Vídeos de apresentação de portas e calhas</summary><div id="videos-avatar" aria-label="Vídeos do avatar da Tolepar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;width:100%;max-width:52rem;margin:1rem auto 1.25rem;scroll-margin-top:7rem">
-          <figure id="video-avatar-portas" aria-labelledby="titulo-video-avatar" style="min-width:0;margin:0;scroll-margin-top:7rem">
-            <figcaption><h2 id="titulo-video-avatar" style="font-size:clamp(1rem,2.4vw,1.4rem);margin:0 0 .6rem;color:inherit">Portas de enrolar</h2></figcaption>
-            <video controls playsinline preload="none" width="1280" height="720" poster="images/avatar-tolepar-portas-enrolar.webp" aria-label="O avatar da Tolepar apresenta as portas de enrolar automáticas" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#161616">
-              <source src="images/avatar-tolepar-portas-enrolar-texto-amarelo.mp4" type="video/mp4">
-              <track kind="captions" src="images/avatar-tolepar-portas-enrolar.vtt" srclang="pt-BR" label="Português">
-              <a href="images/avatar-tolepar-portas-enrolar-texto-amarelo.mp4">Abrir vídeo de portas de enrolar</a>
-            </video>
-          </figure>
-          <figure id="video-avatar-calhas" aria-labelledby="titulo-video-calhas" style="min-width:0;margin:0;scroll-margin-top:7rem">
-            <figcaption><h2 id="titulo-video-calhas" style="font-size:clamp(1rem,2.4vw,1.4rem);margin:0 0 .6rem;color:inherit">Calhas e rufos</h2></figcaption>
-            <video controls playsinline preload="none" width="1280" height="720" poster="images/avatar-tolepar-calhas-rufos.webp" aria-label="Vídeo do avatar da Tolepar sobre calhas e rufos" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#161616">
-              <source src="images/avatar-tolepar-calhas-rufos-texto-amarelo.mp4" type="video/mp4">
-              <track kind="captions" src="images/avatar-tolepar-calhas-rufos.vtt" srclang="pt-BR" label="Português">
-              <a href="images/avatar-tolepar-calhas-rufos-texto-amarelo.mp4">Abrir vídeo de calhas e rufos</a>
-            </video>
-          </figure>
-          </div>
-</details></section>
-<section id="contato" class="section contact">
-        <div>
-          <p class="kicker">Contato</p>
-          <h2>Fale com a Tolepar</h2>
-          <ul class="contact-list">
-            <li>Toledo - PR</li>
-            <li><a href="https://wa.me/5545999927688?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tolepar%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">WhatsApp: (45) 99992-7688</a></li>
-            <li><a href="mailto:toleparmetalurgica29@gmail.com">toleparmetalurgica29@gmail.com</a></li>
-            <li><a href="https://www.facebook.com/profile.php?id=100063797852060" target="_blank" rel="noopener noreferrer">Facebook da Tolepar</a></li>
-            <li><a href="https://www.instagram.com/toleparmetalurgica/" target="_blank" rel="noopener noreferrer">Instagram da Tolepar</a></li>
-            <li><a href="https://www.tiktok.com/@bemestaremfoco09" target="_blank" rel="noopener noreferrer">TikTok da Tolepar</a></li>
-            <li><a href="https://www.youtube.com/@toleparmetalurgica" target="_blank" rel="noopener noreferrer">YouTube da Tolepar</a></li>
-          </ul>
-        </div>
-        <div class="contact-cta">
-          <p>Atendimento rápido para orçamento e visita técnica.</p>
-          <a class="btn btn-primary" href="https://wa.me/5545999927688?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tolepar%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
-        </div>
-      </section>
-
-      <section id="atendimento-local" class="section">
-        <p class="kicker">Região atendida</p>
-        <h2>Onde atendemos</h2>
-        <p>
-          A Tolepar atende clientes residenciais, comerciais e industriais em Toledo-PR,
-          com fabricação e instalação técnica para cada projeto.
-        </p>
-        <p>
-          Revenda, entrega e instalação de portas de enrolar em todo o Paraná. Calhas, rufos, capas e coifas somente em Toledo e região. Para outros serviços, consulte sua cidade com a equipe.
-        </p>
-      </section>
-
-      <section id="faq" class="section faq">
-        <p class="kicker">Perguntas frequentes</p>
-        <h2>Dúvidas comuns sobre serviços metálicos</h2>
-        <details class="faq-item">
-          <summary>A Tolepar atende apenas Toledo-PR?</summary>
-          <p>
-            Revenda, entrega e instalação de portas de enrolar em todo o Paraná. Calhas, rufos, capas e coifas somente em Toledo e região. Para outros serviços, consulte sua cidade com a equipe.
-          </p>
-        </details>
-        <details class="faq-item">
-          <summary>Quais serviços de serralheria vocês executam?</summary>
-          <p>
-            Trabalhamos com portas de enrolar automáticas e portões deslizantes flutuantes, feitos sob medida.
-          </p>
-        </details>
-        <details class="faq-item">
-          <summary>Como solicitar orçamento?</summary>
-          <p>
-            Você pode chamar direto no WhatsApp para enviar medidas, fotos e detalhes do projeto.
-            Assim, a equipe orienta o orçamento e a visita técnica quando necessário.
-          </p>
-        </details>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        <img src="images/logo.png" alt="Logo Tolepar" class="footer-logo" width="44" height="44" decoding="async" loading="lazy" />
-        <span>&copy; <span id="year"></span> Tolepar Metalúrgica</span>
-      </div>
-    </footer>
-
-    <script src="script.js" defer></script>
-
-    <!-- ── Botão flutuante Evelyn (WhatsApp) ─────────────────────────────── -->
-    <a id="evelyn-btn" href="https://wa.me/5545999927688?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tolepar%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"
-       aria-label="Fale com a Tolepar pelo WhatsApp" title="Fale Conosco — WhatsApp">
-      <!-- Ícone de atendimento -->
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="12" cy="12" r="12" fill="#229ED9"/>
-        <path d="M5 5h14v11H9l-4 3V5Zm3 4h8m-8 3h6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span class="evelyn-label">Fale Conosco</span>
-    </a>
-
-    <!-- ── Tooltip/balão de chamada ──────────────────────────────────────── -->
-    <div id="evelyn-bubble" role="status" aria-live="polite">
-      Olá! Sou a <strong>Evelyn</strong>, assistente da Tolepar.<br>
-      Nossa equipe atende pelo WhatsApp para orçamentos e pedidos. 💬
-      <button id="evelyn-close" aria-label="Fechar">✕</button>
-    </div>
-
-    <style>
-      /* ── Botão flutuante ── */
-      #evelyn-btn {
-        position: fixed;
-        bottom: 24px;
-        right: 24px;
-        z-index: 9999;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        background: #229ED9;
-        color: #fff;
-        text-decoration: none;
-        border-radius: 50px;
-        padding: 12px 20px 12px 14px;
-        box-shadow: 0 4px 20px rgba(34,158,217,.55);
-        font-family: "Segoe UI", sans-serif;
-        font-size: 15px;
-        font-weight: 600;
-        transition: transform .2s, box-shadow .2s;
-      }
-      #evelyn-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(34,158,217,.7); }
-      #evelyn-btn svg   { width: 34px; height: 34px; flex-shrink: 0; }
-      /* ── Balão ── */
-      #evelyn-bubble {
-        position: fixed;
-        bottom: 88px;
-        right: 24px;
-        z-index: 9998;
-        background: #fff;
-        color: #111;
-        border-radius: 16px 16px 4px 16px;
-        padding: 14px 42px 14px 16px;
-        max-width: 240px;
-        box-shadow: 0 4px 20px rgba(0,0,0,.18);
-        font-family: "Segoe UI", sans-serif;
-        font-size: 14px;
-        line-height: 1.5;
-        animation: evelyn-pop .4s cubic-bezier(.175,.885,.32,1.275);
-      }
-      #evelyn-bubble.hidden { display: none; }
-      #evelyn-close {
-        position: absolute;
-        top: 8px; right: 10px;
-        background: none; border: none;
-        cursor: pointer; font-size: 14px;
-        color: #888; line-height: 1;
-      }
-      @keyframes evelyn-pop {
-        from { opacity: 0; transform: scale(.8) translateY(10px); }
-        to   { opacity: 1; transform: scale(1) translateY(0);      }
-      }
-      /* ── Mobile: esconde label, só ícone ── */
-      @media (max-width: 480px) {
-        .evelyn-label { display: none; }
-        #evelyn-btn   { padding: 12px; border-radius: 50%; }
-      }
-    </style>
-
-    <script>
-      (function () {
-        var btn    = document.getElementById('evelyn-btn');
-        var bubble = document.getElementById('evelyn-bubble');
-        var close  = document.getElementById('evelyn-close');
-        // Fecha o balão ao clicar no X
-        close.addEventListener('click', function (e) {
-          e.preventDefault(); e.stopPropagation();
-          bubble.classList.add('hidden');
-          sessionStorage.setItem('evelyn_closed', '1');
-        });
-        // Não exibe balão se já foi fechado nesta sessão
-        if (sessionStorage.getItem('evelyn_closed')) {
-          bubble.classList.add('hidden');
-        }
-        // Fecha balão ao abrir o WhatsApp
-        btn.addEventListener('click', function () {
-          bubble.classList.add('hidden');
-        });
-      })();
-    </script>
-    <!-- ── /Evelyn ─────────────────────────────────────────────────────── -->
-  <script>(function(){let btn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');function setMenu(on){nav.classList.toggle('tp-visible',on);btn.setAttribute('aria-expanded',String(on));btn.setAttribute('aria-label',on?'Fechar menu':'Abrir menu')}btn.addEventListener('click',function(e){e.stopImmediatePropagation();setMenu(!nav.classList.contains('tp-visible'))},true);nav.addEventListener('click',()=>setMenu(false))})();</script></body>
-</html>
+</script></body></html>
