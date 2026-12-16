@@ -122,7 +122,7 @@ body .section .kicker{color:#525558!important}
 .tp .stage button{min-width:44px}
 @media(min-width:901px){#topbar #mainNav{display:flex!important}#topbar #menuBtn{display:none!important}}
 @media(max-width:900px){#topbar .brand-logo{width:48px!important;height:48px!important}#topbar .brand{max-width:73%;font-size:13px!important}#topbar #menuBtn{display:block!important}#topbar #mainNav{display:none!important}#topbar #mainNav.tp-visible{display:grid!important;grid-template-columns:1fr 1fr!important;max-height:none!important;opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}#topbar #mainNav a{font-size:14px!important}}
-</style></head>
+</style><style>#simulador [hidden]{display:none!important}#simulador textarea{display:block;background:white;color:#202327;border:1px solid #94a1a8;padding:12px;border-radius:6px;resize:vertical;width:100%;font:16px system-ui;margin:6px 0 16px}#tpProduct{font-weight:600;border:2px solid #797c7f}#simulador figure img{max-height:440px}#simulador .stage:before{content:"Simulador 360°";font-weight:bold}@media(max-width:900px){#simulador .tpForm{grid-row:1}#simulador .stage{grid-row:2}#simulador figure{grid-row:2}}</style></head>
   <body class="logo-soft model-1">
     <div class="brand-bg" aria-hidden="true">
       <img src="images/logo.png" alt="" width="56" height="56" decoding="async" fetchpriority="low" />
@@ -144,7 +144,7 @@ body .section .kicker{color:#525558!important}
         <a href="#portfolio">Portfólio</a>
         <a href="portoes-flutuantes.html">Portões flutuantes</a>
         <a href="calhas-e-rufos.html">Calhas e rufos</a>
-        <a href="#simulador">Simulador 3D</a>
+        <a href="#simulador">Orçamento e 3D</a>
         <a href="#contato">Contato</a>
         <a href="suportes-ar-condicionado.html">Suportes de ar</a>
         <a href="motores-para-portoes.html">Motores</a>
@@ -188,20 +188,20 @@ body .section .kicker{color:#525558!important}
 <section class="tp" id="inicio"><div class="wrap"><div><small>Metalúrgica Tolepar &nbsp; / &nbsp; Toledo · PR</small>
 <h1>Portas de enrolar automáticas</h1>
 <p>Revenda, entrega e instalação em todo o Paraná. Envie a cidade, as medidas aproximadas e, se possível, uma foto do local.</p>
-<div class="actions"><a href="#simulador">Simular e pedir orçamento ↓</a><a class="ghost" href="https://wa.me/5545999927688?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Tolepar%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar no WhatsApp ↗</a></div>
+<div class="actions"><a href="#simulador">Escolher serviço e pedir orçamento ↓</a><a class="ghost" href="https://wa.me/5545999927688?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Tolepar%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar no WhatsApp ↗</a></div>
 <p><a class="ghost" href="#portfolio">Ver obras</a> <a class="ghost" href="#avaliacoes">Avaliações</a></p></div>
 <figure><img src="images/produtos-tolepar/porta-de-enrolar-pronta.webp" alt="Porta de enrolar da Tolepar instalada em fachada clara" fetchpriority="high"><figcaption>Porta de enrolar · Chapa fechada</figcaption></figure></div></section>
 <section class="tp light" id="simulador"><div class="wrap">
-<div class="stage"><canvas id="tp3d" width="1050" height="680" aria-label="Modelo tridimensional ilustrativo. Use os controles para girar e abrir."></canvas>
+<div class="stage" id="tpStage" style="scroll-margin-top:25px"><canvas id="tp3d" width="1050" height="680" aria-label="Modelo tridimensional ilustrativo. Use os controles para girar e abrir."></canvas>
 <div class="actions"><button type="button" class="ghost" id="tpLeft" aria-label="Girar à esquerda">↶</button><button type="button" id="tpOpen">Abrir</button><button type="button" class="ghost" id="tpRight" aria-label="Girar à direita">↷</button><button type="button" class="ghost" id="tpReset">Restaurar</button></div>
 <p>Arraste para girar 360° · Modelo ilustrativo, sem escala</p><label>Zoom<input id="tpZoom" type="range" min="65" max="165" value="100"></label></div>
-<div><small>Simulador 360°</small><h2>Veja como abre</h2><p>Portas de enrolar em todo o Paraná. Para portões flutuantes, consulte sua cidade. As cores são ilustrativas.</p>
+<figure id="tpPhoto" hidden><img id="tpSample" alt=""><figcaption id="tpCaption"></figcaption></figure><div class="tpForm"><small>Orçamento pelo WhatsApp</small><h2>O que você precisa?</h2><p id="tpArea">Portas de enrolar em todo o Paraná.</p>
 <form id="tpQuote" target="_blank" action="https://wa.me/5545999927688" method="get" rel="noopener">
-<label>Produto<select id="tpProduct"><option>Porta de enrolar automática</option><option>Portão deslizante flutuante</option></select></label>
-<label>Cor de referência<select id="tpColor"><option>Grafite</option><option>Branco</option><option>Preto</option><option>Marrom</option></select></label>
+<label>Produto ou serviço<select id="tpProduct"><optgroup label="Portas, portões e motores"><option>Porta de enrolar automática</option><option>Portão deslizante flutuante</option><option>Portão de correr</option><option>Portão basculante</option><option>Portão industrial</option><option>Motor para portão</option></optgroup><optgroup label="Chapas e coifas • Toledo e região"><option>Calha</option><option>Rufo</option><option>Capa de muro</option><option>Capa metálica</option><option>Coifa</option><option>Pingadeira</option><option>Cumeeira</option><option>Arremate de água-furtada</option></optgroup><optgroup label="Estruturas e coberturas"><option>Estrutura metálica</option><option>Estrutura para garagem residencial</option><option>Cobertura metálica</option><option>Estrutura para galpão</option><option>Treliça metálica</option></optgroup><optgroup label="Escadas e proteção"><option>Escada simples (reta)</option><option>Escada caracol</option><option>Escada com patamar</option><option>Escada industrial</option><option>Corrimão</option><option>Guarda-corpo</option><option>Grade</option><option>Grade para janela</option></optgroup><optgroup label="Outros serviços"><option>Suporte para ar-condicionado</option><option>Carrinho para construção</option><option>Outro serviço sob medida</option></optgroup></select></label>
+<div id="tpColorBox"><a href="#tpStage" class="ghost" style="margin:0 0 12px">Ver simulador 360°</a><label>Cor de referência<select id="tpColor"><option>Grafite</option><option>Branco</option><option>Preto</option><option>Marrom</option></select></label></div>
 <div class="pair"><label>Largura (m)<input type="text" inputmode="decimal" maxlength="6" pattern="[0-9]{1,3}([,.][0-9]{1,2})?" placeholder="Ex. 3,50" id="tpW"></label><label>Altura (m)<input type="text" inputmode="decimal" maxlength="6" pattern="[0-9]{1,3}([,.][0-9]{1,2})?" placeholder="Ex. 2,40" id="tpH"></label></div>
 <label>Cidade<input id="tpCity" maxlength="60" placeholder="Ex. Toledo"></label>
-<input type="hidden" name="text" id="tpMsg" value="Olá, vim pelo site da Tolepar e quero um orçamento."><button type="submit">Pedir orçamento no WhatsApp ↗</button><p style="font-size:14px">Medidas opcionais. Confira a mensagem no WhatsApp antes de enviar.</p></form></div></div></section><script>
+<label>Detalhes do pedido (opcional)<textarea id="tpDetails" maxlength="400" rows="3"></textarea></label><input type="hidden" name="text" id="tpMsg" value="Olá, vim pelo site da Tolepar e quero um orçamento."><button type="submit">Pedir orçamento no WhatsApp ↗</button><p style="font-size:14px">Medidas opcionais. Confira a mensagem no WhatsApp antes de enviar.</p></form></div></div></section><script>
 (function(){
 const el=id=>document.getElementById('tp'+id), c=el('3d'),ctx=c.getContext('2d'),prod=el('Product'),color=el('Color'),zoom=el('Zoom');
 let a=-.39,b=.19,open=0,target=0,drag=null,frame;
@@ -225,7 +225,19 @@ c.onpointerdown=e=>{drag=[e.clientX,e.clientY,a,b];c.setPointerCapture(e.pointer
 c.onpointermove=e=>{if(drag){a=drag[2]+(e.clientX-drag[0])*.014;b=Math.min(.65,Math.max(-.45,drag[3]+(e.clientY-drag[1])*.007));draw()}};
 c.onlostpointercapture=()=>drag=null;
 el('Open').onclick=()=>{target=1-target;el('Open').textContent=target?'Fechar':'Abrir';cancelAnimationFrame(frame);let start=performance.now(),from=open;function tick(now){let t=Math.min(1,(now-start)/1400);open=from+(target-from)*(.5-.5*Math.cos(Math.PI*t));draw();if(t<1)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)};
-el('Quote').onsubmit=()=>{el('Msg').value=['Olá! Vim pelo simulador do site da Tolepar. Quero um orçamento para '+prod.value+'.','Cor de referência: '+color.value,el('W').value&&'Largura: '+el('W').value+' m',el('H').value&&'Altura: '+el('H').value+' m',el('City').value&&'Cidade: '+el('City').value].filter(Boolean).join('\n')};draw()
+const stage=el('3d').closest('.stage'),preview=el('Photo'),sizePair=el('W').closest('.pair'),shade=el('ColorBox'),info=el('Details');
+function productChanged(){
+const p=prod.value,model=prod.selectedIndex<2,local=prod.selectedIndex>=6&&prod.selectedIndex<=13;
+el('W').disabled=el('H').disabled=!model;stage.hidden=!model;preview.hidden=model;shade.hidden=!model;sizePair.hidden=!model;
+el('Area').textContent=prod.selectedIndex===0?'Revenda, entrega e instalação em todo o Paraná. As cores são ilustrativas.':local?'Fabricação em Toledo e região. Informe a cidade e descreva seu pedido.':'Informe sua cidade para consultar o atendimento. '+(model?'As cores são ilustrativas.':'');
+info.placeholder=model?'Ex. Quero incluir a instalação.':p.startsWith('Escada')?'Altura entre os pisos, espaço disponível e local de uso.':p.startsWith('Motor')?'Tipo e tamanho do portão. Informe a marca se souber.':local?'Medidas aproximadas, quantidade e local de uso.':/garagem|galpão|Estrutura|Cobertura/.test(p)?'Largura, comprimento e altura aproximados da obra.':'Descreva o serviço, as medidas e a quantidade.';
+if(!model){
+const photo=p.startsWith('Escada')?['projetos/escada-metalica','Escada metálica']:local?['acervo-tolepar/perfis-de-chapa-dobrada','Perfis de chapa dobrada']:p.startsWith('Grade')?['projetos/grade-protecao','Grade de proteção']:/Corrimão|Guarda-corpo/.test(p)?['projetos/corrimao','Corrimão']:/Portão|Motor/.test(p)?['projetos/portao-residencial','Portão residencial']:/garagem|Cobertura/.test(p)?['portfolio-ampliado/cobertura-compacta','Cobertura metálica']:['acervo-tolepar/estrutura-galpao','Estrutura de galpão'];
+el('Sample').alt=photo[1];el('Sample').src='images/'+photo[0]+'.webp';el('Caption').textContent='Obra da Tolepar · '+photo[1]
+}else reset()
+}
+const notes=new Map();let prev=prod.value;prod.onchange=()=>{notes.set(prev,info.value);prev=prod.value;info.value=notes.get(prev)||'';productChanged()};productChanged();
+el('Quote').onsubmit=()=>{const model=prod.selectedIndex<2;el('Msg').value=['Olá! Vim pelo site da Tolepar e gostaria de um orçamento.','Produto ou serviço: '+prod.value,el('City').value&&'Cidade: '+el('City').value,model&&'Cor de referência: '+color.value,model&&el('W').value&&'Largura: '+el('W').value+' m',model&&el('H').value&&'Altura: '+el('H').value+' m',info.value.trim()&&'Detalhes: '+info.value.trim()].filter(Boolean).join('\n')};
 })();
 </script>
 
