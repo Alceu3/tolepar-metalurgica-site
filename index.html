@@ -105,7 +105,23 @@
   ]
 }
     </script>
-  </head>
+  <style>
+body.model-1,body.model-2{background:#f3f4f4!important}
+body #topbar{background:#343638!important;border-bottom:3px solid #ffd126!important;display:flex!important;flex-wrap:wrap!important;gap:10px 20px!important;justify-content:space-between!important;align-items:center!important;position:relative!important;top:auto!important;transform:none!important;max-height:none!important;opacity:1!important;visibility:visible!important}
+#topbar .brand{display:flex!important;align-items:center;min-width:0;gap:12px;font-weight:bold}
+#topbar .brand-logo{width:72px!important;height:72px!important;object-fit:contain}
+#topbar #mainNav{width:auto!important;max-width:100%!important;position:static!important;flex:1 1 610px!important;flex-wrap:wrap!important;gap:4px 16px!important;background:#343638!important;justify-content:flex-start!important}
+#topbar #mainNav a{color:#fff!important;padding:6px 0!important;background:transparent!important;white-space:normal!important;line-height:1.35}
+#topbar #mainNav a:hover,#topbar #mainNav a:focus{color:#ffd126!important}
+#topbar #menuBtn{color:#ffd126!important;background:#343638!important;border:1px solid #ffd126!important;padding:9px!important}
+.tp:not(.light){background:linear-gradient(117deg,#454849,#282a2c)!important}
+.tp a:not(.ghost),.tp button:not(.ghost),body .btn-primary,body .btn-whats{background:#ffd126!important;color:#18191a!important;border-color:#ffd126!important}
+body .section .kicker{color:#525558!important}
+.tp .wrap>*{min-width:0}
+.tp .stage button{min-width:44px}
+@media(min-width:901px){#topbar #mainNav{display:flex!important}#topbar #menuBtn{display:none!important}}
+@media(max-width:900px){#topbar .brand-logo{width:48px!important;height:48px!important}#topbar .brand{max-width:73%;font-size:13px!important}#topbar #menuBtn{display:block!important}#topbar #mainNav{display:none!important}#topbar #mainNav.tp-visible{display:grid!important;grid-template-columns:1fr 1fr!important;max-height:none!important;opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}#topbar #mainNav a{font-size:14px!important}}
+</style></head>
   <body class="logo-soft model-1">
     <div class="brand-bg" aria-hidden="true">
       <img src="images/logo.png" alt="" width="56" height="56" decoding="async" fetchpriority="low" />
@@ -942,5 +958,5 @@ el('Quote').onsubmit=()=>{el('Msg').value=['Olá! Vim pelo simulador do site da 
       })();
     </script>
     <!-- ── /Evelyn ─────────────────────────────────────────────────────── -->
-  </body>
+  <script>(function(){let btn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');function setMenu(on){nav.classList.toggle('tp-visible',on);btn.setAttribute('aria-expanded',String(on));btn.setAttribute('aria-label',on?'Fechar menu':'Abrir menu')}btn.addEventListener('click',function(e){e.stopImmediatePropagation();setMenu(!nav.classList.contains('tp-visible'))},true);nav.addEventListener('click',()=>setMenu(false))})();</script></body>
 </html>
